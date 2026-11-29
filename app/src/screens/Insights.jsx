@@ -1,12 +1,12 @@
 import React from 'react';
 import { useStore } from '../store.jsx';
-import { Screen, Card, Tag, BarChart, LineChart, Foot, Button, Note } from '../components/ui.jsx';
+import { Screen, Card, Tag, BarChart, LineChart, Foot, Button, Note, Ring } from '../components/ui.jsx';
 import Icon from '../components/Icon.jsx';
 import { METRICS, metric } from '../metrics.js';
 import { byId, TYPE, INTENSITY } from '../content.js';
 
 function valueText(m, d, t, num) {
-  if (m.id === 'balance') return `${d.leftShare} · ${100 - d.leftShare}`;
+  if (m.id === 'balance') return `${d.leftShare}·${100 - d.leftShare}`;
   if (m.id === 'pressure') return t('4 points per foot');
   const v = m.value(d);
   return m.id === 'steps' ? num(v) : v;
@@ -17,31 +17,32 @@ export default function Insights() {
   const both = state.demo.right !== 'off';
   return (
     <Screen title={t('Insights')}>
-      <p className="lead">{t('What your insoles measured today, and what it means.')}</p>
+      <p className="lead">{t('Today at a glance. Tap one to see more.')}</p>
       {state.demo.firstDay && (
         <Note>{t('Insights fill in after about 2 hours of walking. Here is how they will look.')}</Note>
       )}
-      {METRICS.map((m) => {
-        const paused = m.needsBoth && !both;
-        return (
-          <Card key={m.id} onClick={() => go('metric', { id: m.id })} label={t(m.title)}>
-            <div className="metric-head">
-              <span className="metric-icon"><Icon name={m.icon} size={20} /></span>
-              <p className="card-title">{t(m.title)}</p>
-              <Tag kind={m.tag} />
-            </div>
-            {paused ? (
-              <p className="meta">{t('Paused until both insoles connect.')}</p>
-            ) : (
-              <>
-                <p className="metric-val">{valueText(m, today, t, num)} {m.unit && m.id !== 'balance' && <span className="unit">{t(m.unit)}</span>}
-                  {m.id === 'balance' && <span className="unit">{t('% left · right')}</span>}</p>
-                <p>{t(m.verdict(today, history, goals))}</p>
-              </>
-            )}
-          </Card>
-        );
-      })}
+      <div className="tiles">
+        {METRICS.map((m) => {
+          const paused = m.needsBoth && !both;
+          const [v, max] = !paused && m.ring ? m.ring(today, goals, history) : [0, 1];
+          return (
+            <Card key={m.id} className="tile" onClick={() => go('metric', { id: m.id })} label={t(m.title)}>
+              {m.id === 'pressure' && !paused ? (
+                <div className="tile-feet"><Foot side="left" values={today.pressure.left} size={40} /><Foot side="right" values={today.pressure.right} size={40} tone="ink" /></div>
+              ) : (
+                <Ring value={v} max={max} size={96} stroke={9}>
+                  <b>{paused ? '–' : valueText(m, today, t, num)}</b>
+                  {!paused && <small>{m.id === 'balance' ? t('L · R') : m.unit && t(m.unit)}</small>}
+                </Ring>
+              )}
+              <span className="tile-title">{t(m.title)}</span>
+              <span className="tile-status">{paused ? t('Paused') : t(m.short(today, history, goals))}</span>
+              {m.tag !== 'measured' && <Tag kind={m.tag} />}
+            </Card>
+          );
+        })}
+      </div>
+      <p className="meta center">{t('Measured by your insoles unless marked Estimated or Experimental.')}</p>
     </Screen>
   );
 }
