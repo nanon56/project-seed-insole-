@@ -37,7 +37,7 @@ The five main journeys all click through: first-time setup, understanding a metr
 
 **Language.** English and Thai for the whole app. Switch on the welcome screen or in **Me > Language**.
 
-**Appearance.** Light by default. Dark mode swaps the colourway (navy ground, light text) and follows the phone's dark mode setting, or can be set in **Me > Appearance**.
+**Appearance.** Light by default. The app always opens in light mode. Dark mode swaps the colourway (navy ground, light text) and turns on only when chosen in **Me > Appearance**.
 
 ## Design system
 
