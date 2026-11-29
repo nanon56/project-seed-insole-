@@ -27,17 +27,7 @@
   color-scheme: light;
 }
 /* Dark: the same colourway swapped. Navy becomes the ground, the light neutral becomes the text.
-   Follows the phone setting unless the user picks Light or Dark in Me > Appearance. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --bg: #0F1E2E; --surface: #172A3D; --ink: #EEF2F0; --muted: #A9B6C2;
-    --line: rgba(238, 242, 240, 0.14); --line-strong: rgba(238, 242, 240, 0.32);
-    --accent: #4FC1B3; --accent-hover: #74D1C6; --accent-soft: #173D3C; --accent-text: #8EDDD2; --on-accent: #0A1A27;
-    --track: #24394D; --page: #0A1622; --hover: #1D3349; --sk-a: #1B3043; --sk-b: #233A50; --shadow: rgba(0, 0, 0, .45);
-    --good: #7AD9A2; --good-bg: #173A2A; --warn: #F2C76A; --warn-bg: #3A2E12; --bad: #FF968C; --bad-bg: #44201F; --off: #B6C2CC; --off-bg: #26384A;
-    color-scheme: dark;
-  }
-}
+   Light is always the default. Dark applies only when the user picks it in Me > Appearance. */
 :root[data-theme='dark'] {
   --bg: #0F1E2E; --surface: #172A3D; --ink: #EEF2F0; --muted: #A9B6C2;
   --line: rgba(238, 242, 240, 0.14); --line-strong: rgba(238, 242, 240, 0.32);

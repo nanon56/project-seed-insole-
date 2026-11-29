@@ -270,7 +270,6 @@ export default {
   'First day, not enough data': 'วันแรก ข้อมูลยังไม่พอ', 'Sync failed': 'ซิงก์ไม่สำเร็จ',
   'Clear today’s activities': 'ล้างกิจกรรมของวันนี้', 'Today’s activities cleared': 'ล้างกิจกรรมของวันนี้แล้ว',
   'Restart setup': 'เริ่มตั้งค่าใหม่', 'Current': 'ใช้งานอยู่',
-  'Appearance': 'การแสดงผล', 'Same as my phone': 'ตามโทรศัพท์', 'Light mode': 'โหมดสว่าง', 'Dark mode': 'โหมดมืด',
+  'Appearance': 'การแสดงผล', 'Light mode': 'โหมดสว่าง', 'Dark mode': 'โหมดมืด',
   'Light mode shows dark text on a light background. Dark mode swaps them, which is easier on the eyes at night.': 'โหมดสว่างแสดงตัวอักษรสีเข้มบนพื้นสีอ่อน โหมดมืดสลับสีกัน ช่วยถนอมสายตาตอนกลางคืน',
-  '“Same as my phone” switches to Dark mode when your phone is in dark mode.': '“ตามโทรศัพท์” จะเปลี่ยนเป็นโหมดมืดเมื่อโทรศัพท์ของคุณเปิดโหมดมืด',
 };

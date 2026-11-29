@@ -30,7 +30,7 @@ export default function Me() {
       <section className="card card--list">
         <Row icon="card" title={t('Membership')} sub={l(membership.plan)} onClick={() => go('membership')} />
         <Row icon="globe" title={t('Language')} sub={state.lang === 'th' ? 'ภาษาไทย' : 'English'} onClick={() => go('language')} />
-        <Row icon="light" title={t('Appearance')} sub={t({ system: 'Same as my phone', light: 'Light mode', dark: 'Dark mode' }[state.theme])} onClick={() => go('appearance')} />
+        <Row icon="light" title={t('Appearance')} sub={t(state.theme === 'dark' ? 'Dark mode' : 'Light mode')} onClick={() => go('appearance')} />
         <Row icon="sliders" title={t('Prototype controls')} sub={t('Show other app states for the demo')} onClick={() => go('demo')} />
       </section>
     </Screen>
@@ -209,8 +209,7 @@ export function Appearance() {
     <Screen back="Me" title={t('Appearance')}>
       <p className="lead">{t('Light mode shows dark text on a light background. Dark mode swaps them, which is easier on the eyes at night.')}</p>
       <Segmented label={t('Appearance')} value={state.theme} onChange={(v) => dispatch({ type: 'set', value: { theme: v } })}
-        options={[['system', t('Same as my phone')], ['light', t('Light mode')], ['dark', t('Dark mode')]]} />
-      <Note>{t('“Same as my phone” switches to Dark mode when your phone is in dark mode.')}</Note>
+        options={[['light', t('Light mode')], ['dark', t('Dark mode')]]} />
     </Screen>
   );
 }

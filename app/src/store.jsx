@@ -7,7 +7,7 @@ const KEY = 'seed-prototype-v1';
 
 const initial = {
   lang: 'en',
-  theme: 'system', // system follows the phone's dark mode setting
+  theme: 'light', // dark only when chosen in Me > Appearance
   onboarded: false,
   profile: defaultProfile,
   done: [], // activity ids finished today
@@ -21,7 +21,8 @@ const initial = {
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY));
-    return saved ? { ...initial, ...saved } : initial;
+    // Older saves may hold 'system'; anything but an explicit dark choice opens light
+    return saved ? { ...initial, ...saved, theme: saved.theme === 'dark' ? 'dark' : 'light' } : initial;
   } catch {
     return initial;
   }
@@ -52,7 +53,7 @@ export function StoreProvider({ children }) {
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage blocked: state lives in memory */ }
     const root = document.documentElement;
     root.lang = state.lang;
-    if (state.theme === 'system') delete root.dataset.theme; else root.dataset.theme = state.theme;
+    root.dataset.theme = state.theme;
   }, [state]);
 
   useEffect(() => {
