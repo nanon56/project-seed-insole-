@@ -157,10 +157,14 @@ h1:focus { outline: none; }
 .check-list svg { color: var(--accent); flex: none; margin-top: 3px; }
 
 /* Insights */
-.metric-head { display: flex; align-items: center; gap: var(--s3); }
-.metric-head .card-title { flex: 1; min-width: 0; }
 .metric-icon { width: 40px; height: 40px; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--r-sm); background: var(--bg); color: var(--ink); }
-.metric-val { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+.card.tile { align-items: center; text-align: center; gap: 6px; padding: 18px 10px 16px; }
+.tile .ring-val b { font-size: 21px; }
+.tile .ring-val small { font-size: 13px; max-width: 70px; }
+.tile-feet { height: 96px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.tile-title { font-size: 16px; font-weight: 600; line-height: 1.3; margin-top: 4px; }
+.tile-status { font-size: 15px; color: var(--muted); line-height: 1.3; }
 .lr { display: flex; height: 44px; border-radius: var(--r-sm); overflow: hidden; font-weight: 700; font-size: 16px; line-height: 44px; }
 .lr-l { background: var(--accent); color: var(--on-accent); padding-left: 12px; }
 .lr-r { background: var(--ink); color: var(--bg); padding-right: 12px; text-align: right; }
