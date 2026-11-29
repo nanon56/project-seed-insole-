@@ -1,7 +1,8 @@
-import React, { createContext, useContext, useEffect, useMemo, useReducer, useState } from 'react';
+import React, { createContext, useContext, useEffect, useLayoutEffect, useMemo, useReducer, useState } from 'react';
 import { days, todayExtra, defaultProfile, activities, walkingChange, TODAY } from './data/mock.js';
 import { movementScore } from './data/score.js';
 import th from './i18n/th.js';
+import { sensors, simulated, useInsoles, useSensorDay } from './sensors/index.js';
 
 const KEY = 'seed-prototype-v1';
 
@@ -50,6 +51,11 @@ export function StoreProvider({ children }) {
   const [state, dispatch] = useReducer(reducer, undefined, load);
   const [nav, setNav] = useState({ tab: 'today', stack: [] });
   const [toast, setToast] = useState(null);
+  const insoles = useInsoles();
+  const sensorDay = useSensorDay();
+
+  // Prototype controls drive the simulated right insole; before paint, so a saved state never flickers
+  useLayoutEffect(() => { if (simulated) sensors.simulate(state.demo.right); }, [state.demo.right]);
 
   useEffect(() => {
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage blocked: state lives in memory */ }
@@ -66,22 +72,26 @@ export function StoreProvider({ children }) {
 
   const value = useMemo(() => {
     const goals = { steps: state.profile.stepGoal, activeMin: state.profile.activeGoal };
-    const rightOn = state.demo.right !== 'off';
-    const change = state.demo.change && !state.demo.firstDay ? walkingChange : null;
+    const both = insoles.left.link === 'connected' && insoles.right.link === 'connected';
+    // TODO(sensors): detect a walking change from real data (today vs the usual week); demo only for now
+    const change = simulated && state.demo.change && !state.demo.firstDay ? walkingChange : null;
     // Plan on hold while a changed walk comes with a sore or painful leg
     const onHold = !!change && (state.feel === 'sore' || state.feel === 'pain');
     // Today = the synced day plus what finished activities added
-    const base = days[days.length - 1];
-    const extra = state.done.reduce((acc, id) => {
+    // Real insoles overwrite the measured fields they have data for; history and posture stay sample data until a sync service exists
+    const measured = Object.fromEntries(Object.entries(sensorDay ?? {}).filter(([, v]) => v !== undefined));
+    const base = { ...days[days.length - 1], ...measured };
+    // With real insoles, finished activities are already in the measured steps
+    const extra = (sensorDay ? [] : state.done).reduce((acc, id) => {
       const e = activities.find((x) => x.id === id).effect;
       return { steps: acc.steps + e.steps, activeMin: acc.activeMin + e.activeMin };
     }, { steps: 0, activeMin: 0 });
     const today = {
-      ...base, ...todayExtra, ...change?.after,
+      ...todayExtra, ...base, ...change?.after,
       steps: base.steps + extra.steps,
       activeMin: base.activeMin + extra.activeMin,
       walkMin: base.walkMin + Math.round(extra.steps / 112),
-      leftShare: rightOn ? (change?.after.leftShare ?? base.leftShare) : null,
+      leftShare: both ? (change?.after.leftShare ?? base.leftShare) : null,
     };
     const history = days.slice(0, -1).concat(today).map((d) => ({ ...d, score: movementScore(d, goals) }));
 
@@ -101,10 +111,10 @@ export function StoreProvider({ children }) {
     const replace = (name, params = {}) => setNav((n) => ({ ...n, stack: [...n.stack.slice(0, -1), { name, params }] }));
 
     return {
-      state, dispatch, goals, today, history, change, onHold, score: history[history.length - 1].score,
+      state, dispatch, goals, insoles, both, today, history, change, onHold, score: history[history.length - 1].score,
       t, l, num, nav, go, back, tab, replace, toast, notify: setToast, todayDate: TODAY,
     };
-  }, [state, nav, toast]);
+  }, [state, nav, toast, insoles, sensorDay]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

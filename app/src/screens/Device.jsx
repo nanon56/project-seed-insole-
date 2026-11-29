@@ -1,26 +1,24 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useStore } from '../store.jsx';
 import { Screen, Chip, Button, Row, Toggle, Foot, Steps } from '../components/ui.jsx';
 import Icon from '../components/Icon.jsx';
 import { device } from '../data/mock.js';
+import { sensors, useLive } from '../sensors/index.js';
+import { SIDES } from '../sensors/contract.js';
 
 const SENSOR = { heel: 'Heel', arch: 'Outer arch', ball: 'Ball', toe: 'Toe', motion: 'Motion sensor' };
 
-function sideState(state, side) {
-  if (side === 'left') return { on: true, battery: device.left.battery };
-  const r = state.demo.right;
-  return { on: r !== 'off', battery: r === 'low' ? 12 : device.right.battery };
-}
+const NONE = { heel: 0, arch: 0, ball: 0, toe: 0, motion: 0 };
+const isOn = (insoles, side) => insoles[side].link === 'connected';
 
 // Both insoles drawn with every sensor where it sits, optionally with simulated live load
 function InsoleMap() {
-  const { state, t, go, today } = useStore();
+  const { insoles, t, go, today } = useStore();
   const [live, setLive] = useState(false);
   const v = useLive(live);
-  const rightOn = state.demo.right !== 'off';
   // Not live: today's average share of each step per area, scaled so the busiest area reads darkest
-  const load = (side) => (live ? v : Object.fromEntries(Object.entries(today.pressure[side]).map(([k, x]) => [k, x * 2.5])));
-  const shown = (side, k) => (side === 'right' && !rightOn ? '–' : live ? `${v[k]}` : `${today.pressure[side][k]}%`);
+  const load = (side) => (live ? v[side] ?? NONE : Object.fromEntries(Object.entries(today.pressure[side]).map(([k, x]) => [k, x * 2.5])));
+  const shown = (side, k) => (!isOn(insoles, side) ? '–' : live ? `${(v[side] ?? NONE)[k]}` : `${today.pressure[side][k]}%`);
   return (
     <>
     <section className="card">
@@ -28,7 +26,7 @@ function InsoleMap() {
       <p className="meta">{live ? t('Live load on each area. Stronger colour means more weight right now.') : t('Today’s average step. Stronger colour means more weight on that area.')}</p>
       <div className="feet feet--map">
         {['left', 'right'].map((side) => {
-          const on = side === 'left' || rightOn;
+          const on = isOn(insoles, side);
           return (
             <figure key={side}>
               <Foot side={side} size={116} map={{ on, load: load(side) }} dashed={!on} />
@@ -58,12 +56,14 @@ function InsoleMap() {
 }
 
 export default function Insoles() {
-  const { state, t, go, today } = useStore();
+  const { insoles, t, go, today } = useStore();
+  const firmware = insoles.left.firmware ?? insoles.right.firmware;
   return (
     <Screen title={t('My insoles')}>
       <InsoleMap />
       {['left', 'right'].map((side) => {
-        const s = sideState(state, side);
+        const s = { ...insoles[side], on: isOn(insoles, side) };
+        const other = isOn(insoles, side === 'left' ? 'right' : 'left');
         const tone = !s.on ? 'bad' : s.battery < 20 ? 'warn' : 'good';
         return (
           <section key={side} className={`card ${tone === 'bad' ? 'card--alert' : ''}`}>
@@ -73,7 +73,7 @@ export default function Insoles() {
                 <span>{s.on ? t('Synced at {time}', { time: today.lastSync }) : t('Last seen 2 hours ago')}</span></div>
               <Chip tone={tone}>{t(!s.on ? 'Not connected' : s.battery < 20 ? 'Battery low' : 'Connected')}</Chip>
             </div>
-            {s.on && (
+            {s.on && s.battery != null && (
               <div className="battery">
                 <Icon name="battery" size={22} />
                 <span className="meter"><span className={s.battery < 20 ? 'low' : ''} style={{ width: `${s.battery}%` }} /></span>
@@ -83,7 +83,7 @@ export default function Insoles() {
             {s.on && s.battery < 20 && <p>{t('About 1 day left. Charge it tonight on the pad that came with your insoles.')}</p>}
             {!s.on && (
               <>
-                <p>{t('Steps still count from the left insole. Balance and foot pressure are paused.')}</p>
+                <p>{t(!other ? 'Connect your insoles to see today’s walking.' : side === 'right' ? 'Steps still count from the left insole. Balance and foot pressure are paused.' : 'Steps still count from the right insole. Balance and foot pressure are paused.')}</p>
                 <Button onClick={() => go('troubleshoot')}>{t('Fix the connection')}</Button>
               </>
             )}
@@ -95,41 +95,29 @@ export default function Insoles() {
         <Row icon="plus" title={t('Pair a new insole')} sub={t('For a replacement or a second pair')} onClick={() => go('pair')} />
         <Row icon="sliders" title={t('Insole settings')} sub={t('Sync, firmware, find my insole')} onClick={() => go('insole-settings')} />
       </section>
-      <p className="meta center">{t('Firmware {v} · up to date', { v: device.left.firmware })}</p>
+      {firmware && <p className="meta center">{t('Firmware {v} · up to date', { v: firmware })}</p>}
     </Screen>
   );
 }
 
-// Simulated live readings: a walking cycle moves load from heel to toe
-function useLive(on) {
-  const [tick, setTick] = useState(0);
-  useEffect(() => {
-    if (!on) return;
-    const id = setInterval(() => setTick((x) => x + 1), 250);
-    return () => clearInterval(id);
-  }, [on]);
-  const phase = (tick % 8) / 8;
-  const wave = (c) => Math.round(Math.max(0, Math.cos((phase - c) * 2 * Math.PI)) * 100);
-  return { heel: wave(0.1), arch: Math.round(wave(0.3) * 0.5), ball: wave(0.5), toe: Math.round(wave(0.65) * 0.6), motion: 40 + (tick % 4) * 15 };
-}
-
 export function Sensors() {
-  const { state, t } = useStore();
+  const { insoles, t } = useStore();
   const [live, setLive] = useState(false);
   const [check, setCheck] = useState('idle');
   const v = useLive(live);
-  const rightOn = state.demo.right !== 'off';
+  const [leftOn, rightOn] = SIDES.map((s) => isOn(insoles, s));
 
+  // TODO(firmware): real self-check needs a command on the insole; this only waits
   const run = () => { setCheck('running'); setTimeout(() => setCheck('done'), 2200); };
-  const st = (side, id) => (side === 'right' && !rightOn ? 'off' : 'ok');
+  const st = (side) => (isOn(insoles, side) ? 'ok' : 'off');
 
   return (
     <Screen back="My insoles" title={t('Sensors')}>
       <p className="lead">{t('Each insole has 4 pressure sensors and 1 motion sensor. Here you can check that every one is working.')}</p>
       <section className="card">
         <div className="feet">
-          <figure><Foot side="left" status={{ heel: 'ok', arch: 'ok', ball: 'ok', toe: 'ok' }} /><figcaption>{t('Left')}</figcaption></figure>
-          <figure><Foot side="right" status={Object.fromEntries(['heel', 'arch', 'ball', 'toe'].map((k) => [k, st('right', k)]))} dashed={!rightOn} /><figcaption>{t('Right')}</figcaption></figure>
+          <figure><Foot side="left" status={Object.fromEntries(['heel', 'arch', 'ball', 'toe'].map((k) => [k, st('left')]))} dashed={!leftOn} /><figcaption>{t('Left')}</figcaption></figure>
+          <figure><Foot side="right" status={Object.fromEntries(['heel', 'arch', 'ball', 'toe'].map((k) => [k, st('right')]))} dashed={!rightOn} /><figcaption>{t('Right')}</figcaption></figure>
         </div>
         <p className="meta center legend"><span className="dot dot--ok" />{t('Working')}<span className="dot dot--off" />{t('No signal')}</p>
       </section>
@@ -143,12 +131,12 @@ export function Sensors() {
             <thead><tr><th>{t('Sensor')}</th><th>{t('Status')}</th><th>{live ? t('Load now') : ''}</th></tr></thead>
             <tbody>
               {device.sensors.map((s) => {
-                const ok = st(side, s.id) === 'ok';
+                const ok = st(side) === 'ok';
                 return (
                   <tr key={s.id}>
                     <th>{t(SENSOR[s.id])}</th>
                     <td><span className={`sensor-st ${ok ? 'ok' : 'off'}`}><Icon name={ok ? 'check' : 'off'} size={16} />{t(ok ? 'Working' : 'No signal')}</span></td>
-                    <td>{live && ok && <span className="meter meter--live"><span style={{ width: `${v[s.id]}%` }} /></span>}</td>
+                    <td>{live && ok && <span className="meter meter--live"><span style={{ width: `${(v[side] ?? NONE)[s.id]}%` }} /></span>}</td>
                   </tr>
                 );
               })}
@@ -161,9 +149,9 @@ export function Sensors() {
         <p className="card-title">{t('Sensor check')}</p>
         <p>{t('Stand still for 10 seconds, then walk 10 steps. Seed compares each sensor with its factory reading.')}</p>
         {check === 'done' ? (
-          rightOn
+          leftOn && rightOn
             ? <Chip tone="good">{t('All 10 sensors working')}</Chip>
-            : <Chip tone="bad">{t('Left: 5 of 5 working. Right: no signal')}</Chip>
+            : <Chip tone="bad">{t(leftOn ? 'Left: 5 of 5 working. Right: no signal' : rightOn ? 'Left: no signal. Right: 5 of 5 working' : 'No signal from either insole')}</Chip>
         ) : (
           <Button kind="secondary" icon="sensor" disabled={check === 'running'} onClick={run}>
             {check === 'running' ? t('Checking…') : t('Run sensor check')}
@@ -175,16 +163,21 @@ export function Sensors() {
 }
 
 export function Troubleshoot() {
-  const { state, dispatch, t, tab, go } = useStore();
-  const [status, setStatus] = useState(state.demo.right === 'off' ? 'idle' : 'connected');
+  const { insoles, dispatch, t, tab, go } = useStore();
+  const [status, setStatus] = useState('idle');
+  // One insole at a time; the screen shows done once both are back
+  const side = SIDES.find((s) => !isOn(insoles, s));
   const reconnect = () => {
     setStatus('trying');
-    setTimeout(() => { dispatch({ type: 'demo', value: { right: 'connected' } }); setStatus('connected'); }, 1800);
+    // Called straight from the tap: real Bluetooth only opens its chooser inside one
+    sensors.connect(side)
+      .then(() => { if (side === 'right') dispatch({ type: 'demo', value: { right: 'connected' } }); setStatus('idle'); })
+      .catch(() => setStatus('failed'));
   };
 
   return (
     <Screen back="Back" title={t('Connection help')}>
-      {status === 'connected' ? (
+      {!side ? (
         <section className="card done-hero">
           <span className="done-mark"><Icon name="check" size={40} /></span>
           <p className="card-title">{t('Both insoles connected')}</p>
@@ -194,13 +187,15 @@ export function Troubleshoot() {
       ) : (
         <>
           <section className="card card--alert">
-            <p className="card-title">{t('Right insole not connected')}</p>
+            <p className="card-title">{t(side === 'left' ? 'Left insole not connected' : 'Right insole not connected')}</p>
             <p>{t('Last seen 2 hours ago. Try these in order.')}</p>
           </section>
           <section className="card">
             <Steps items={[
               { en: 'Bring your phone within 1 metre of your shoes.', th: 'นำโทรศัพท์มาไว้ใกล้รองเท้าไม่เกิน 1 เมตร' },
-              { en: 'Tap the heel of the right insole twice. A small light should blink.', th: 'แตะส้นของแผ่นรองข้างขวาสองครั้ง ไฟดวงเล็กควรกะพริบ' },
+              side === 'left'
+                ? { en: 'Tap the heel of the left insole twice. A small light should blink.', th: 'แตะส้นของแผ่นรองข้างซ้ายสองครั้ง ไฟดวงเล็กควรกะพริบ' }
+                : { en: 'Tap the heel of the right insole twice. A small light should blink.', th: 'แตะส้นของแผ่นรองข้างขวาสองครั้ง ไฟดวงเล็กควรกะพริบ' },
               { en: 'No light? Charge it on its pad for 15 minutes.', th: 'ถ้าไฟไม่ติด ให้ชาร์จบนแท่นชาร์จ 15 นาที' },
               { en: 'Turn Bluetooth off and on in your phone settings.', th: 'ปิดแล้วเปิดบลูทูธใหม่ในการตั้งค่าโทรศัพท์' },
             ]} />
@@ -209,6 +204,7 @@ export function Troubleshoot() {
             <Button icon="sync" disabled={status === 'trying'} onClick={reconnect}>{status === 'trying' ? t('Looking for your insole…') : t('Try reconnecting')}</Button>
             <Button kind="secondary" onClick={() => go('pair')}>{t('Pair again')}</Button>
           </div>
+          {status === 'failed' && <p className="meta center" role="alert">{t('Couldn’t connect. Wake the insole and try again.')}</p>}
           <p className="meta center">{t('If reconnecting does not work, pair the insole again. Your data is kept.')}</p>
         </>
       )}
@@ -217,7 +213,7 @@ export function Troubleshoot() {
 }
 
 export function InsoleSettings() {
-  const { t, notify } = useStore();
+  const { insoles, t, notify } = useStore();
   const [auto, setAuto] = useState(true);
   const [wifi, setWifi] = useState(false);
   return (
@@ -226,9 +222,9 @@ export function InsoleSettings() {
       <Toggle id="wifi" label={t('Sync only on Wi-Fi')} sub={t('Saves mobile data')} checked={wifi} onChange={setWifi} />
       <section className="card card--list">
         <Row icon="light" title={t('Find my insole')} sub={t('Makes the light on each insole blink')} onClick={() => notify(t('Both insole lights are blinking'))} />
-        <Row icon="sync" title={t('Check for updates')} sub={t('Firmware {v}', { v: device.left.firmware })} onClick={() => notify(t('Your insoles are up to date'))} />
+        <Row icon="sync" title={t('Check for updates')} sub={t('Firmware {v}', { v: insoles.left.firmware ?? insoles.right.firmware ?? '–' })} onClick={() => notify(t('Your insoles are up to date'))} />
       </section>
-      <p className="meta">{t('Serial numbers: {l} and {r}', { l: device.left.serial, r: device.right.serial })}</p>
+      <p className="meta">{t('Serial numbers: {l} and {r}', { l: insoles.left.serial ?? '–', r: insoles.right.serial ?? '–' })}</p>
     </Screen>
   );
 }

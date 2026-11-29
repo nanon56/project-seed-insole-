@@ -7,9 +7,12 @@ import { zoneOf, lowestPart } from '../data/score.js';
 import { ChangeCard, HoldCard } from './Body.jsx';
 
 export function InsoleStatus() {
-  const { state, t, tab } = useStore();
-  const r = state.demo.right;
-  const [tone, text] = r === 'off' ? ['bad', 'Right insole not connected'] : r === 'low' ? ['warn', 'Right insole battery low'] : ['good', 'Both insoles connected'];
+  const { insoles: { left: L, right: R }, t, tab } = useStore();
+  const low = (s) => s.battery != null && s.battery < 20;
+  const [tone, text] = L.link !== 'connected' ? ['bad', 'Left insole not connected']
+    : R.link !== 'connected' ? ['bad', 'Right insole not connected']
+    : low(L) ? ['warn', 'Left insole battery low']
+    : low(R) ? ['warn', 'Right insole battery low'] : ['good', 'Both insoles connected'];
   return (
     <button type="button" className="status-btn" onClick={() => tab('insoles')}>
       <Chip tone={tone}>{t(text)}</Chip>

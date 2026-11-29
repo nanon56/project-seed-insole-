@@ -18,6 +18,25 @@ npm test           # checks the Movement Score logic
 npm run build      # static build in app/dist, works from any folder or static host
 ```
 
+By default the app runs on simulated insoles. To use real insoles over Bluetooth, run `VITE_SENSORS=web-bluetooth npm run dev` and open it in Chrome or Edge. See [Connecting real insoles](docs/sensor-integration.md).
+
+## Open in VS Code
+
+1. Clone the repository: `git clone https://github.com/nanon56/project-seed-insole-.git`, or in VS Code use **Clone Git Repository** from the Welcome page.
+2. Open the repository folder (the one with this README) in VS Code.
+3. In a terminal: `cd app && npm install`.
+4. Open **Run and Debug** and pick:
+   - **App in Chrome (simulated insoles)**: starts the dev server and opens the app with breakpoints working.
+   - **App in Chrome (real insoles, Web Bluetooth)**: the same, connected to real insoles.
+   - **Tests**: runs the test suite.
+
+The sensor code in `app/src/sensors/` is type-checked by VS Code as you type, against the data contract in `contract.js`. No extensions are needed.
+
+## For engineers connecting the hardware
+
+- [Connecting real insoles](docs/sensor-integration.md): how sensor data flows, the data contract, running with real insoles, adding another insole vendor, and what is still sample data.
+- [Firmware contract](docs/firmware-contract.md): the Bluetooth service and the 26-byte packet each insole sends, for the ESP32 firmware.
+
 The app is designed for phones. On a computer it shows as a phone-width column. In Chrome, open DevTools and pick a phone size for the best view.
 
 ## What is in the prototype
@@ -58,6 +77,7 @@ Design direction came from the UI/UX Pro Max and tasteskill rules in `.claude/sk
 
 ```
 app/src/
+  sensors/           insole data layer: data contract, simulated and Bluetooth adapters, step counting
   data/mock.js       mock user, 28 days of walking data, device, activities, membership
   data/score.js      Movement Score logic (and score.test.js)
   metrics.js         how each insight is read from the data
@@ -68,7 +88,7 @@ app/src/
   screens/           one file per area
 ```
 
-Mock data is kept apart from the screens. To connect real insoles, replace the exports in `data/mock.js` with data from the sync service in the same shape. The screens should not need to change.
+Screens get live insole data only through `sensors/` (connection, battery, live readings, today's measured values). Past days still come from `data/mock.js`: replace its exports with data from a sync service in the same shape. The screens should not need to change. See [Connecting real insoles](docs/sensor-integration.md).
 
 ## Assumptions and limits
 
@@ -76,9 +96,9 @@ Mock data is kept apart from the screens. To connect real insoles, replace the e
 - **Movement Score:** the four parts and their weights (activity 35%, walking steadiness 25%, left–right balance 20%, foot posture 20%) and the zone cut-offs are product assumptions. They need validation with real sensor data before launch. The score is labelled Beta and as a wellness guide, not a medical assessment.
 - **No diagnoses:** the app shows movement patterns only. It names no condition and gives no fall-risk score. When a pattern lasts weeks, it suggests mentioning it to a doctor and offers a report the user sends themselves. No hospital is named because no partnership is confirmed.
 - **Estimated and experimental metrics:** step evenness and foot posture are estimates from step timing and pressure. Distance has no GPS and is marked Experimental.
-- **Simulated:** Bluetooth pairing, reconnecting, sensor check, live readings and the session timer run on timers. "Today" is fixed to Sunday 29 November 2026.
+- **Simulated by default:** pairing, reconnecting, live readings and the calibration walk come from the simulated insoles in `app/src/sensors/simulated.js`. The sensor check and session timer run on timers. "Today" is fixed to Sunday 29 November 2026.
 - **To confirm with the team:** the app name, the 7,000-step default goal, real membership terms and price, a support contact, battery life and the charging method.
 
 ### Needs real hardware integration
 
-Bluetooth pairing and reconnecting, live sensor readings, sync, battery level, firmware version and updates, the sensor self-check, "find my insole", calibration, step detection and every computed metric.
+Ready in code, not yet tried on real hardware: Bluetooth pairing and reconnecting, live readings, battery, firmware version, calibration, and today's steps, walking time, rhythm, left–right share, foot pressure and step evenness. Still to build: history sync, foot posture, firmware updates, the sensor self-check, "find my insole", and tuning step detection with real walks. Details in [Connecting real insoles](docs/sensor-integration.md).
