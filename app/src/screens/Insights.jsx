@@ -13,8 +13,7 @@ function valueText(m, d, t, num) {
 }
 
 export default function Insights() {
-  const { t, num, go, today, goals, history, state } = useStore();
-  const both = state.demo.right !== 'off';
+  const { t, num, go, today, goals, history, state, both } = useStore();
   return (
     <Screen title={t('Insights')}>
       <p className="lead">{t('Today at a glance. Tap one to see more.')}</p>
@@ -48,9 +47,8 @@ export default function Insights() {
 }
 
 export function MetricDetail({ id }) {
-  const { t, l, num, go, today, goals, history, state } = useStore();
+  const { t, l, num, go, today, goals, history, state, both, insoles } = useStore();
   const m = metric(id);
-  const both = state.demo.right !== 'off';
   const help = byId(m.helps);
   const c = m.chart?.(history, goals);
 
@@ -59,7 +57,7 @@ export function MetricDetail({ id }) {
       <Screen back="Insights" title={t(m.title)}>
         <section className="card card--alert">
           <p className="card-title">{t('Paused until both insoles connect')}</p>
-          <p>{t('This needs readings from both feet. Your right insole is not connected.')}</p>
+          <p>{t(insoles.left.link !== 'connected' ? 'This needs readings from both feet. Your left insole is not connected.' : 'This needs readings from both feet. Your right insole is not connected.')}</p>
           <Button onClick={() => go('troubleshoot')}>{t('Fix the connection')}</Button>
         </section>
       </Screen>

@@ -337,4 +337,14 @@ export default {
   'More': 'มาก',
   'Area': 'ส่วนของเท้า',
   'Walk on the spot and watch each area light up as it takes your weight.': 'ย่ำเท้าอยู่กับที่ แล้วดูแต่ละส่วนสว่างขึ้นเมื่อรับน้ำหนัก',
+  // Sensor layer: either insole can be the one offline
+  'Left insole not connected': 'แผ่นรองข้างซ้ายไม่ได้เชื่อมต่อ',
+  'Left insole battery low': 'แบตเตอรี่แผ่นรองข้างซ้ายเหลือน้อย',
+  'Steps still count from the right insole. Balance and foot pressure are paused.': 'ยังนับก้าวจากแผ่นรองข้างขวาได้ ส่วนสมดุลและแรงกดที่เท้าหยุดชั่วคราว',
+  'Connect your insoles to see today’s walking.': 'เชื่อมต่อแผ่นรองเพื่อดูการเดินของวันนี้',
+  'Left: no signal. Right: 5 of 5 working': 'ซ้าย: ไม่มีสัญญาณ ขวา: ทำงาน 5 จาก 5 ตัว',
+  'No signal from either insole': 'ไม่มีสัญญาณจากแผ่นรองทั้งสองข้าง',
+  'Couldn’t connect. Wake the insole and try again.': 'เชื่อมต่อไม่สำเร็จ แตะส้นแผ่นรองเพื่อปลุกแล้วลองอีกครั้ง',
+  'This needs readings from both feet. Your left insole is not connected.': 'ต้องใช้ข้อมูลจากเท้าทั้งสองข้าง แผ่นรองข้างซ้ายไม่ได้เชื่อมต่อ',
+  'Find left': 'ค้นหาข้างซ้าย', 'Find right': 'ค้นหาข้างขวา',
 };

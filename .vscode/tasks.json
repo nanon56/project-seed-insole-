@@ -1,0 +1,31 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "dev: simulated insoles",
+      "type": "npm",
+      "script": "dev",
+      "path": "app",
+      "isBackground": true,
+      "problemMatcher": { "pattern": { "regexp": "^$" }, "background": { "beginsPattern": "VITE", "endsPattern": "Local:" } },
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "dev: real insoles (Web Bluetooth)",
+      "type": "npm",
+      "script": "dev",
+      "path": "app",
+      "options": { "env": { "VITE_SENSORS": "web-bluetooth" } },
+      "isBackground": true,
+      "problemMatcher": { "pattern": { "regexp": "^$" }, "background": { "beginsPattern": "VITE", "endsPattern": "Local:" } }
+    },
+    {
+      "label": "test",
+      "type": "npm",
+      "script": "test",
+      "path": "app",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}

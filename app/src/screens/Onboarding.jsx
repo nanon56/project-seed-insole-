@@ -1,7 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useStore } from '../store.jsx';
 import { Button, Chip, Foot, Note, Toggle, Segmented } from '../components/ui.jsx';
 import Icon from '../components/Icon.jsx';
+import { sensors, useStepCount } from '../sensors/index.js';
+import { SIDES } from '../sensors/contract.js';
 
 const INTERESTS = [
   ['walking', 'Walking'], ['yoga', 'Yoga'], ['dancing', 'Dancing'], ['golf', 'Golf'],
@@ -16,15 +18,13 @@ export function LangSwitch() {
   );
 }
 
-// Simulated Bluetooth search: left is found first, then right
+// Searches for both insoles. Real Bluetooth needs a tap per insole to open the browser's chooser.
 export function Pairing({ onDone, onLater }) {
-  const { t } = useStore();
-  const [found, setFound] = useState({ left: false, right: false });
-  useEffect(() => {
-    const a = setTimeout(() => setFound((f) => ({ ...f, left: true })), 1200);
-    const b = setTimeout(() => setFound((f) => ({ ...f, right: true })), 2600);
-    return () => { clearTimeout(a); clearTimeout(b); };
-  }, []);
+  const { t, insoles } = useStore();
+  const [failed, setFailed] = useState(false);
+  const connect = (side) => { setFailed(false); sensors.connect(side).catch(() => setFailed(true)); };
+  useLayoutEffect(() => { if (!sensors.needsTap) SIDES.forEach(connect); }, []);
+  const found = { left: insoles.left.link === 'connected', right: insoles.right.link === 'connected' };
   const both = found.left && found.right;
   return (
     <>
@@ -33,10 +33,13 @@ export function Pairing({ onDone, onLater }) {
         {['left', 'right'].map((side) => (
           <figure key={side}>
             <Foot side={side} size={70} dashed={!found[side]} tone={found[side] ? 'accent' : 'muted'} />
-            <Chip tone={found[side] ? 'good' : 'off'}>{t(found[side] ? (side === 'left' ? 'Left found' : 'Right found') : 'Looking…')}</Chip>
+            {sensors.needsTap && !found[side]
+              ? <Button kind="secondary" disabled={insoles[side].link === 'connecting'} onClick={() => connect(side)}>{t(side === 'left' ? 'Find left' : 'Find right')}</Button>
+              : <Chip tone={found[side] ? 'good' : 'off'}>{t(found[side] ? (side === 'left' ? 'Left found' : 'Right found') : 'Looking…')}</Chip>}
           </figure>
         ))}
       </div>
+      {failed && <p className="meta center" role="alert">{t('Couldn’t connect. Wake the insole and try again.')}</p>}
       <Note icon="shield">{t('Seed only reads movement and pressure from your insoles. You choose who sees it.')}</Note>
       <div className="btn-stack push">
         <Button disabled={!both} onClick={onDone}>{both ? t('Continue') : t('Looking for your insoles…')}</Button>
@@ -61,12 +64,18 @@ export function PairScreen() {
 
 function Calibrate({ onDone }) {
   const { t } = useStore();
-  const [steps, setSteps] = useState(null);
+  const [phase, setPhase] = useState('ready'); // ready, walking, done
+  const finish = useRef(null);
+  const counted = useStepCount(phase === 'walking');
+  const steps = phase === 'done' ? 20 : phase === 'walking' ? Math.min(counted, 20) : null;
+  const start = () => { finish.current = sensors.startCalibration(); setPhase('walking'); };
   useEffect(() => {
-    if (steps == null || steps >= 20) return;
-    const id = setTimeout(() => setSteps((s) => s + 1), 220);
-    return () => clearTimeout(id);
-  }, [steps]);
+    if (phase !== 'walking' || counted < 20) return;
+    // TODO: tell the user when a sensor barely moved; it is likely broken or not under the foot
+    const flat = finish.current();
+    if (flat.length) console.warn('[sensors] barely changed during calibration:', flat);
+    setPhase('done');
+  }, [phase, counted]);
   return (
     <>
       <p className="lead">{t('Walk 20 steps at your normal pace, in a straight line. This teaches Seed how you usually walk.')}</p>
@@ -78,7 +87,7 @@ function Calibrate({ onDone }) {
       <div className="btn-stack push">
         {steps === 20
           ? <Button onClick={onDone}>{t('Continue')}</Button>
-          : <Button disabled={steps != null} onClick={() => setSteps(0)}>{steps == null ? t('Start walking') : t('Counting steps…')}</Button>}
+          : <Button disabled={steps != null} onClick={start}>{steps == null ? t('Start walking') : t('Counting steps…')}</Button>}
       </div>
     </>
   );
