@@ -4,6 +4,7 @@ import { Screen, Button, Chip, Steps, Note, Row, Ring } from '../components/ui.j
 import Icon from '../components/Icon.jsx';
 import { activities } from '../data/mock.js';
 import { TYPE, TYPE_ICON, INTENSITY, PART, todaysPlan, whyText, byId } from '../content.js';
+import { HoldCard } from './Body.jsx';
 
 const Meta = ({ a }) => {
   const { t } = useStore();
@@ -11,7 +12,7 @@ const Meta = ({ a }) => {
 };
 
 export default function Activities() {
-  const { state, t, l, go, today, goals, score } = useStore();
+  const { state, t, l, go, today, goals, score, onHold } = useStore();
   const plan = todaysPlan(score, today, goals, state.added);
   const firstOpen = plan.find((a) => !state.done.includes(a.id));
   const done = plan.filter((a) => state.done.includes(a.id)).length;
@@ -19,8 +20,12 @@ export default function Activities() {
   return (
     <Screen title={t('Activities')}>
       <p className="lead">{t('Picked from what your insoles noticed this week. Do what feels right; there is no streak to lose.')}</p>
-      <h2 className="section-title">{t('Today’s plan')} <span className="meta">{t('{d} of {n} done', { d: done, n: plan.length })}</span></h2>
-      {plan.map((a) => {
+      <section className="card card--list">
+        <Row icon="history" title={t('History')} sub={t('Your day, week and month')} onClick={() => go('history')} />
+      </section>
+      <h2 className="section-title">{t('Today’s plan')} {!onHold && <span className="meta">{t('{d} of {n} done', { d: done, n: plan.length })}</span>}</h2>
+      {onHold && <HoldCard />}
+      {!onHold && plan.map((a) => {
         const isDone = state.done.includes(a.id);
         return (
           <section key={a.id} className={`card ${isDone ? 'card--done' : ''}`}>
@@ -153,7 +158,7 @@ export function Done({ id, before }) {
       </section>
       <div className="btn-stack">
         <Button onClick={() => tab('today')}>{t('Back to Today')}</Button>
-        <Button kind="secondary" onClick={() => { tab('history'); }}>{t('See my progress')}</Button>
+        <Button kind="secondary" onClick={() => { tab('activities'); go('history'); }}>{t('See my progress')}</Button>
       </div>
     </Screen>
   );

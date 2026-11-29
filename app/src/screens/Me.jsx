@@ -18,7 +18,6 @@ export default function Me() {
       </section>
       <InsoleStatus />
       <section className="card card--list">
-        <Row icon="insole" title={t('My insoles')} sub={t('Battery, sensors and connection')} onClick={() => go('insoles')} />
         <Row icon="target" title={t('Goals')} sub={t('{n} steps and {m} active minutes a day', { n: state.profile.stepGoal.toLocaleString('en-US'), m: state.profile.activeGoal })} onClick={() => go('goals')} />
         <Row icon="user" title={t('Profile')} sub={t('Name, birth year, height')} onClick={() => go('profile')} />
       </section>
@@ -229,6 +228,8 @@ export function Demo() {
       <div className="toggles">
         <Toggle id="d-first" label={t('First day, not enough data')} checked={d.firstDay} onChange={(v) => set({ firstDay: v })} />
         <Toggle id="d-sync" label={t('Sync failed')} checked={d.syncError} onChange={(v) => set({ syncError: v })} />
+        <Toggle id="d-change" label={t('Walking changed after basketball')} checked={d.change}
+          onChange={(v) => { set({ change: v }); dispatch({ type: 'set', value: { feel: null } }); }} />
       </div>
       <div className="btn-stack">
         <Button kind="secondary" icon="restart" onClick={() => { dispatch({ type: 'set', value: { done: [], added: [] } }); notify(t('Today’s activities cleared')); }}>{t('Clear today’s activities')}</Button>

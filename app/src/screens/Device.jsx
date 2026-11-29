@@ -12,10 +12,44 @@ function sideState(state, side) {
   return { on: r !== 'off', battery: r === 'low' ? 12 : device.right.battery };
 }
 
+// Both insoles drawn with every sensor where it sits, optionally with simulated live load
+function InsoleMap() {
+  const { state, t, go } = useStore();
+  const [live, setLive] = useState(false);
+  const v = useLive(live);
+  const rightOn = state.demo.right !== 'off';
+  const map = (on) => Object.fromEntries(Object.keys(SENSOR).map((k) => [k, on ? 'ok' : 'off']));
+  return (
+    <>
+    <section className="card">
+      <p className="card-title">{t('Inside your insoles')}</p>
+      <div className="feet feet--map">
+        {['left', 'right'].map((side) => {
+          const on = side === 'left' || rightOn;
+          return (
+            <figure key={side}>
+              <Foot side={side} size={112} map={map(on)} live={live && on ? v : null} dashed={!on} />
+              <figcaption>{t(side === 'left' ? 'Left' : 'Right')}{!on && ` · ${t('No signal')}`}</figcaption>
+            </figure>
+          );
+        })}
+      </div>
+      <ol className="sensor-key">
+        {['toe', 'ball', 'arch', 'heel'].map((k, i) => <li key={k}><span className="sensor-num">{i + 1}</span>{t(SENSOR[k])}</li>)}
+        <li className="wide"><span className="sensor-num sensor-num--motion" aria-hidden="true" />{t('Motion sensor, in the middle of each insole')}</li>
+      </ol>
+    </section>
+    <Toggle id="map-live" label={t('Show live readings')} sub={t('Walk on the spot. The dots grow as each point takes your weight.')} checked={live} onChange={setLive} />
+    <Button kind="secondary" icon="sensor" onClick={() => go('sensors')}>{t('Check each sensor')}</Button>
+    </>
+  );
+}
+
 export default function Insoles() {
   const { state, t, go, today } = useStore();
   return (
-    <Screen back="Back" title={t('My insoles')}>
+    <Screen title={t('My insoles')}>
+      <InsoleMap />
       {['left', 'right'].map((side) => {
         const s = sideState(state, side);
         const tone = !s.on ? 'bad' : s.battery < 20 ? 'warn' : 'good';
@@ -45,7 +79,6 @@ export default function Insoles() {
         );
       })}
       <section className="card card--list">
-        <Row icon="sensor" title={t('Sensors')} sub={t('4 pressure points and 1 motion sensor in each insole')} onClick={() => go('sensors')} />
         <Row icon="sync" title={t('Connection help')} sub={t('Step-by-step fixes')} onClick={() => go('troubleshoot')} />
         <Row icon="plus" title={t('Pair a new insole')} sub={t('For a replacement or a second pair')} onClick={() => go('pair')} />
         <Row icon="sliders" title={t('Insole settings')} sub={t('Sync, firmware, find my insole')} onClick={() => go('insole-settings')} />

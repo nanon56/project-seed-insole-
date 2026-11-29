@@ -6,7 +6,7 @@ import { PART, PART_TAG, PART_ABOUT, PART_METRIC, ZONE, byId, dayMonth } from '.
 import { zoneOf, lowestPart, WEIGHTS } from '../data/score.js';
 
 export default function Score() {
-  const { state, t, l, go, score, history } = useStore();
+  const { state, t, l, go, score, history, onHold } = useStore();
   const zone = zoneOf(score.total);
   const low = lowestPart(score.parts);
   const weeks = [0, 1, 2, 3].map((w) => {
@@ -35,7 +35,7 @@ export default function Score() {
           <span className="meter meter--lg"><span style={{ width: `${v ?? 0}%` }} /></span>
           <p>{v == null ? t('Paused until both insoles connect.') : t(PART_ABOUT[k])}</p>
           <p className="meta-row"><Tag kind={PART_TAG[k]} /><span>{t('{n}% of your score', { n: WEIGHTS[k] * 100 })}</span></p>
-          {k === low && (
+          {k === low && !onHold && (
             <Button kind="secondary" icon="plus" onClick={() => go('activity', { id: help[k] })}>
               {t('Raise it: {name}', { name: l(byId(help[k]).title) })}
             </Button>

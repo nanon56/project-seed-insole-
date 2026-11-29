@@ -10,12 +10,13 @@ import History from './screens/History.jsx';
 import Insoles, { Sensors, Troubleshoot, InsoleSettings } from './screens/Device.jsx';
 import Me, { Goals, Profile, Privacy, Notifications, Report, Membership, Language, Appearance, Demo } from './screens/Me.jsx';
 import Onboarding, { PairScreen } from './screens/Onboarding.jsx';
+import WalkingChange from './screens/Body.jsx';
 
-const TABS = { today: Today, insights: Insights, activities: Activities, history: History, me: Me };
-const TAB_LABEL = [['today', 'Today', 'home'], ['insights', 'Insights', 'insights'], ['activities', 'Activities', 'activity'], ['history', 'History', 'history'], ['me', 'Me', 'me']];
+const TABS = { today: Today, insights: Insights, activities: Activities, insoles: Insoles, me: Me };
+const TAB_LABEL = [['today', 'Today', 'home'], ['insights', 'Insights', 'insights'], ['activities', 'Activities', 'activity'], ['insoles', 'Insoles', 'insole'], ['me', 'Me', 'me']];
 const ROUTES = {
   score: Score, metric: MetricDetail, activity: ActivityDetail, session: Session, done: Done,
-  insoles: Insoles, sensors: Sensors, troubleshoot: Troubleshoot, 'insole-settings': InsoleSettings, pair: PairScreen,
+  history: History, change: WalkingChange, sensors: Sensors, troubleshoot: Troubleshoot, 'insole-settings': InsoleSettings, pair: PairScreen,
   goals: Goals, profile: Profile, privacy: Privacy, notifications: Notifications, report: Report,
   membership: Membership, language: Language, appearance: Appearance, demo: Demo,
 };
