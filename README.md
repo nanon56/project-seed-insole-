@@ -4,6 +4,8 @@ A smart insole for active adults aged 60 to 70, with a companion app that turns 
 
 This repository holds the clickable prototype of the companion app, working name **Seed**, in [`app/`](app/).
 
+**[Open the clickable prototype](https://claude.ai/artifact/LFAk6Lwe7swgeZAXM8hbHS)**. It is designed for a phone screen.
+
 ## Run it
 
 Needs Node 20 or newer.
@@ -23,17 +25,18 @@ The app is designed for phones. On a computer it shows as a phone-width column. 
 | Area | Screens |
 | --- | --- |
 | Setup | Welcome with English and Thai, what Seed does, profile with validation, interests and step goal, privacy choices, pairing both insoles, calibration walk |
-| Today | Movement Score with its four parts, steps ring, walking time, active minutes, left–right share, today's insight, recommended activity |
+| Today | Movement Score with its four parts, steps ring, walking time, active minutes, left–right share, today's insight or a walking-change warning, recommended activity |
+| Walking change | After a sport (basketball in the demo), compares today's walking with the usual week: weight on each foot, heel load, step evenness, rhythm. Asks how the leg feels. A sore or painful answer puts today's plan on hold and suggests seeing a doctor or physiotherapist, with a report to send. No diagnosis |
 | Movement Score | Score out of 100, zone (green zone 70+, building up 50–69, needs a boost below 50), each part with its weight and a button to raise the weakest one, four-week trend, how the score works |
 | Insights | Steps, walking time, walking rhythm, left–right balance, foot pressure at 4 points per foot, foot posture, step evenness, distance. Each has a detail page with a 7-day chart, what it means and what helps |
-| Activities | Today's plan built from the weakest score part, library of 7 activities, detail with reason, steps and safety note, guided timer, done screen with score and goal update |
-| History | Day (steps by hour), week (tap a day, this week against last week, what changed, next-week suggestion), month (weekly averages, score trend, goal progress) |
-| Device | Both insoles with connection, battery and sync time, sensor screen with all 10 sensors and simulated live readings, sensor check, connection help, pairing, insole settings |
+| Activities | Link to History, today's plan built from the weakest score part, library of 7 activities, detail with reason, steps and safety note, guided timer, done screen with score and goal update |
+| History (from Activities) | Day (steps by hour), week (tap a day, this week against last week, what changed, next-week suggestion), month (weekly averages, score trend, goal progress) |
+| Insoles (tab) | Both insoles drawn with all 10 sensors numbered where they sit, with simulated live load, then each insole's connection, battery and sync time, sensor screen with all 10 sensors and simulated live readings, sensor check, connection help, pairing, insole settings |
 | Me | Profile, goals, privacy and sharing, share a 4-week report, notifications, membership, language, appearance, prototype controls |
 
 The five main journeys all click through: first-time setup, understanding a metric, doing a recommended activity, fixing a disconnected insole, and reviewing the week.
 
-**States.** Loading while syncing, first day without enough data, sync failed with retry, right insole disconnected (balance and pressure pause with a reason, the score re-weights), and right insole battery low. Switch between them in **Me > Prototype controls**.
+**States.** Loading while syncing, first day without enough data, walking changed after basketball, sync failed with retry, right insole disconnected (balance and pressure pause with a reason, the score re-weights), and right insole battery low. Switch between them in **Me > Prototype controls**.
 
 **Language.** English and Thai for the whole app. Switch on the welcome screen or in **Me > Language**.
 

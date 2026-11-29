@@ -165,6 +165,7 @@ h1:focus { outline: none; }
 .lr-l { background: var(--accent); color: var(--on-accent); padding-left: 12px; }
 .lr-r { background: var(--ink); color: var(--bg); padding-right: 12px; text-align: right; }
 .feet { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); }
+.feet--map { justify-content: space-around; }
 .feet figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; color: var(--muted); }
 .foot-shape { fill: var(--bg); stroke: var(--line-strong); stroke-width: 1.5; }
 .foot-shape--dashed { stroke-dasharray: 5 4; fill: transparent; }
@@ -174,6 +175,23 @@ h1:focus { outline: none; }
 .foot--muted .foot-shape { stroke: var(--muted); }
 .foot-sensor--ok { fill: var(--good); }
 .foot-sensor--off { fill: none; stroke: var(--bad); stroke-width: 2; }
+.foot-map .foot-dot, .foot-map .foot-motion { stroke: none; transition: r .2s ease; }
+.foot-map .foot-sensor--ok .foot-dot, .foot-map .foot-motion.foot-sensor--ok { fill: var(--accent); }
+.foot-map .foot-sensor--off .foot-dot, .foot-map .foot-motion.foot-sensor--off { fill: var(--surface); stroke: var(--bad); stroke-width: 1.5; stroke-dasharray: 2 2; }
+.foot-num { font: 700 8px var(--font); fill: var(--on-accent); pointer-events: none; }
+.foot-sensor--off .foot-num { fill: var(--bad); }
+.sensor-key { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+.sensor-key li { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.sensor-key li.wide { grid-column: 1 / -1; }
+.sensor-num { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; }
+.sensor-num--motion { border-radius: 8px; }
+.card--warn { border: 2px solid var(--warn); }
+.card > .chip { align-self: flex-start; }
+.compare-table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.compare-table th, .compare-table td { text-align: left; padding: 10px 6px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.compare-table thead th { font-size: 14px; color: var(--muted); font-weight: 600; }
+.compare-table tbody th { font-weight: 600; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.compare-table td { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .pressure-table { border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
 .pressure-table th, .pressure-table td { padding: 4px 6px; text-align: right; }
 .pressure-table th:first-child { text-align: left; font-weight: 500; color: var(--muted); }

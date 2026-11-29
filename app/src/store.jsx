@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useMemo, useReducer, useState } from 'react';
-import { days, todayExtra, defaultProfile, activities, TODAY } from './data/mock.js';
+import { days, todayExtra, defaultProfile, activities, walkingChange, TODAY } from './data/mock.js';
 import { movementScore } from './data/score.js';
 import th from './i18n/th.js';
 
@@ -15,14 +15,16 @@ const initial = {
   prefs: { weekly: true, connection: true, reminders: false, morning: false },
   privacy: { reports: true, research: false, family: false },
   // Prototype controls to show each state of the app
-  demo: { right: 'connected', firstDay: false, syncError: false },
+  demo: { right: 'connected', firstDay: false, syncError: false, change: true },
+  // Answer to "how does your leg feel?" after a walking change: null, 'fine', 'sore' or 'pain'
+  feel: null,
 };
 
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY));
     // Older saves may hold 'system'; anything but an explicit dark choice opens light
-    return saved ? { ...initial, ...saved, theme: saved.theme === 'dark' ? 'dark' : 'light' } : initial;
+    return saved ? { ...initial, ...saved, demo: { ...initial.demo, ...saved.demo }, theme: saved.theme === 'dark' ? 'dark' : 'light' } : initial;
   } catch {
     return initial;
   }
@@ -65,6 +67,9 @@ export function StoreProvider({ children }) {
   const value = useMemo(() => {
     const goals = { steps: state.profile.stepGoal, activeMin: state.profile.activeGoal };
     const rightOn = state.demo.right !== 'off';
+    const change = state.demo.change && !state.demo.firstDay ? walkingChange : null;
+    // Plan on hold while a changed walk comes with a sore or painful leg
+    const onHold = !!change && (state.feel === 'sore' || state.feel === 'pain');
     // Today = the synced day plus what finished activities added
     const base = days[days.length - 1];
     const extra = state.done.reduce((acc, id) => {
@@ -72,11 +77,11 @@ export function StoreProvider({ children }) {
       return { steps: acc.steps + e.steps, activeMin: acc.activeMin + e.activeMin };
     }, { steps: 0, activeMin: 0 });
     const today = {
-      ...base, ...todayExtra,
+      ...base, ...todayExtra, ...change?.after,
       steps: base.steps + extra.steps,
       activeMin: base.activeMin + extra.activeMin,
       walkMin: base.walkMin + Math.round(extra.steps / 112),
-      leftShare: rightOn ? base.leftShare : null,
+      leftShare: rightOn ? (change?.after.leftShare ?? base.leftShare) : null,
     };
     const history = days.slice(0, -1).concat(today).map((d) => ({ ...d, score: movementScore(d, goals) }));
 
@@ -96,7 +101,7 @@ export function StoreProvider({ children }) {
     const replace = (name, params = {}) => setNav((n) => ({ ...n, stack: [...n.stack.slice(0, -1), { name, params }] }));
 
     return {
-      state, dispatch, goals, today, history, score: history[history.length - 1].score,
+      state, dispatch, goals, today, history, change, onHold, score: history[history.length - 1].score,
       t, l, num, nav, go, back, tab, replace, toast, notify: setToast, todayDate: TODAY,
     };
   }, [state, nav, toast]);

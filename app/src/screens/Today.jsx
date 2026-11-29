@@ -4,20 +4,21 @@ import { Card, Chip, Ring, Button, Skeleton, Tag } from '../components/ui.jsx';
 import Icon from '../components/Icon.jsx';
 import { PART, ZONE, TYPE, INTENSITY, todaysPlan, whyText, hm, dayMonth } from '../content.js';
 import { zoneOf, lowestPart } from '../data/score.js';
+import { ChangeCard, HoldCard } from './Body.jsx';
 
 export function InsoleStatus() {
-  const { state, t, go } = useStore();
+  const { state, t, tab } = useStore();
   const r = state.demo.right;
   const [tone, text] = r === 'off' ? ['bad', 'Right insole not connected'] : r === 'low' ? ['warn', 'Right insole battery low'] : ['good', 'Both insoles connected'];
   return (
-    <button type="button" className="status-btn" onClick={() => go('insoles')}>
+    <button type="button" className="status-btn" onClick={() => tab('insoles')}>
       <Chip tone={tone}>{t(text)}</Chip>
     </button>
   );
 }
 
 export default function Today() {
-  const { state, dispatch, t, l, num, go, today, goals, score, todayDate } = useStore();
+  const { state, dispatch, t, l, num, go, today, goals, score, todayDate, change, onHold } = useStore();
   const [syncing, setSyncing] = useState(true);
   useEffect(() => { const id = setTimeout(() => setSyncing(false), 900); return () => clearTimeout(id); }, []);
 
@@ -108,14 +109,16 @@ export default function Today() {
               </div>
             </section>
 
+            {change ? <ChangeCard /> : (
             <Card onClick={() => go('metric', { id: 'evenness' })} label={t('Today’s insight')}>
               <p className="label">{t('Today’s insight')}</p>
               <p className="card-title">{t('Your afternoon walk was your steadiest this week')}</p>
               <p>{t('Your steps stayed even for all 25 minutes of your 15:00 walk.')}</p>
               <span className="link-ish">{t('See step evenness')}<Icon name="next" size={16} /></span>
             </Card>
+            )}
 
-            {next ? (
+            {onHold ? <HoldCard /> : next ? (
               <section className="card">
                 <p className="label">{t('Recommended next')}</p>
                 <p className="meta-row">

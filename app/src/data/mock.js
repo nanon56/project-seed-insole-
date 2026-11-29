@@ -169,3 +169,15 @@ export const membership = {
     { en: 'Free sensor checks and battery service', th: 'ตรวจเซ็นเซอร์และดูแลแบตเตอรี่ฟรี' },
   ],
 };
+
+// A sport session followed by a change in walking. The insoles see the change; they cannot see why.
+// `after` replaces today's walking values while the change is on (Me > Prototype controls).
+export const walkingChange = {
+  activity: { en: 'basketball', th: 'บาสเกตบอล' },
+  day: 'Saturday', time: '17:00', minutes: 70,
+  side: 'right',
+  after: {
+    leftShare: 58, evenness: 64, rhythm: 95, posture: 58,
+    pressure: { left: { heel: 38, arch: 14, ball: 34, toe: 14 }, right: { heel: 27, arch: 24, ball: 33, toe: 16 } },
+  },
+};

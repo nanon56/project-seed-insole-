@@ -17,7 +17,7 @@ export default function History() {
   const { t } = useStore();
   const [view, setView] = useState('week');
   return (
-    <Screen title={t('History')}>
+    <Screen back="Activities" title={t('History')}>
       <Segmented label={t('Period')} value={view} onChange={setView}
         options={[['day', t('Day')], ['week', t('Week')], ['month', t('Month')]]} />
       {view === 'day' && <DayView />}

@@ -151,7 +151,8 @@ export function LineChart({ data, min = 0, max = 100, label, band }) {
 const FOOT = 'M30 4C44 4 52 18 52 40c0 22-6 34-6 52 0 20 4 32-4 42-6 6-20 6-25-1-7-9-3-23-4-41-1-20-5-32-5-52C8 18 16 4 30 4Z';
 // Pressure points sit where the 4 sensors are in the insole (left-foot coordinates; right is mirrored)
 const POINTS = { toe: [33, 16], ball: [37, 42], arch: [17, 78], heel: [30, 114] };
-export function Foot({ side, values, tone = 'accent', size = 86, dashed, status }) {
+// map: numbered sensors (1 toe, 2 ball, 3 outer arch, 4 heel) and the motion sensor; live: load 0-100 per sensor
+export function Foot({ side, values, tone = 'accent', size = 86, dashed, status, map, live }) {
   const h = Math.round(size * 140 / 60);
   return (
     <svg width={size} height={h} viewBox="0 0 60 140" aria-hidden="true" className={`foot foot--${tone}`}>
@@ -164,6 +165,20 @@ export function Foot({ side, values, tone = 'accent', size = 86, dashed, status 
           <circle key={k} cx={cx} cy={cy} r="6" className={`foot-sensor foot-sensor--${status[k]}`} />
         ))}
       </g>
+      {map && (
+        <g className="foot-map">
+          <rect x="24" y="58" width="12" height="10" rx="3" className={`foot-motion foot-sensor--${map.motion}`} />
+          {Object.entries(POINTS).map(([k, [cx, cy]], i) => {
+            const x = side === 'right' ? 60 - cx : cx;
+            return (
+              <g key={k} className={`foot-sensor--${map[k]}`}>
+                <circle cx={x} cy={cy} r={live ? 5 + live[k] / 12 : 7} className="foot-dot" />
+                <text x={x} y={cy + 3} textAnchor="middle" className="foot-num">{i + 1}</text>
+              </g>
+            );
+          })}
+        </g>
+      )}
     </svg>
   );
 }
