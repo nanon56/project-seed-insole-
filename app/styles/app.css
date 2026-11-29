@@ -221,3 +221,16 @@ hr.sep { border: 0; border-top: 1px solid var(--line); margin: 0; width: 100%; }
 .ztable th, .ztable td { padding: 8px 4px; border-top: 1px solid var(--line); text-align: right; font-weight: 400; }
 .ztable th[scope=row], .ztable thead th:first-child { text-align: left; }
 .ztable thead th { color: var(--muted); font-size: var(--fs-sm); font-weight: 600; border-top: 0; }
+
+/* Quiet press and hover feedback (150–200ms). Reduced motion turns it off above. */
+.btn, .chip, .iconbtn, .link, .li, .mcard, .seg button, .tabbar a { transition: transform .15s ease, background-color .2s ease, box-shadow .2s ease; }
+.btn:active, .chip:active, .iconbtn:active, .mcard:active, .seg button:active { transform: scale(.97); }
+button.li:active { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+@media (hover: hover) {
+  .btn:hover { transform: translateY(-1px); }
+  .iconbtn:hover, .chip:hover { background-color: color-mix(in srgb, var(--ink) 12%, transparent); }
+  .chip[aria-pressed="true"]:hover { background-color: var(--ink); }
+  button.li:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+  button.mcard:hover { transform: translateY(-2px); }
+  .tabbar a:hover { color: var(--ink); }
+}

@@ -69,7 +69,7 @@ export function troubleSheet() {
     ${t.phase === 'failed' ? `<div class="banner bad" role="alert"><span class="ic">${icon('alert')}</span><div class="grow"><b>Still can’t find the ${who} insole</b><span>Work through each check below, then try again.</span></div></div>` : '<p class="muted">Check each of these, then try reconnecting.</p>'}
     <ul class="checks">${TROUBLE.map(([k, title, sub]) => `<li><label><input type="checkbox" data-check="${k}" ${t.checks[k] ? 'checked' : ''}><span><b>${title}</b><br><span class="muted">${sub}</span></span></label></li>`).join('')}</ul>
     ${button('Try reconnecting', { action: 'reconnect' }, { ic: 'refresh', block: true })}
-    <p class="foot-note">Still not working? Contact Seed support on 02 000 0000 (example number), 8 am – 8 pm every day.</p>`);
+    <p class="foot-note">Still not working? Email support@seed.example and we’ll reply within a day.</p>`);
 }
 
 /** Pairing and calibration panel, shared by onboarding and the Insoles screen. */
