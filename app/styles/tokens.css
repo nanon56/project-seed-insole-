@@ -1,0 +1,68 @@
+/* Seed design tokens.
+   Layout concept: a calm stone-and-sage canvas, two-tone grotesk headlines, and stacked
+   rounded "data cards" whose one big number is the loudest thing on screen. */
+:root {
+  /* Color: light */
+  --bg: #EEF0E5;          /* sage paper */
+  --surface: #F9FAF5;     /* default card */
+  --surface-2: #E3E1D3;   /* stone card */
+  --stone: #CEC6AE;       /* deep stone card */
+  --lilac: #E5DBF6;       /* soft accent card */
+  --aqua: #D2F0F2;        /* soft teal card */
+  --ink: #0F1A1F;         /* deep navy-black text */
+  --muted: #5F5B4F;       /* second-line text, 5.6:1 on --bg */
+  --line: #D3D1C2;
+  --accent: #6CD2DA;      /* fills only, never text */
+  --accent-ink: #0F6870;  /* teal for text and links */
+  --on-accent: #0F1A1F;
+  --btn: #0F1A1F;
+  --on-btn: #F9FAF5;
+  --series-left: #1A9AA5;
+  --series-right: #7A5FC0;
+  --good: #2C7A4B;  --good-bg: #DCEFE2;
+  --warn: #8F5208;  --warn-bg: #F7E7CC;
+  --bad:  #A8261E;  --bad-bg:  #F8DCD9;
+  --scrim: rgba(15, 26, 31, .42);
+  --shadow: 0 1px 2px rgba(15, 26, 31, .06), 0 8px 24px rgba(15, 26, 31, .06);
+
+  /* Type */
+  --font: "Hanken Grotesk", "IBM Plex Sans Thai", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs-xs: 0.875rem;   /* 14px: smallest text allowed */
+  --fs-sm: 1rem;       /* 16px */
+  --fs-md: 1.0625rem;  /* 17px body */
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.625rem;
+  --fs-h1: 2.125rem;
+  --fs-num: 3.5rem;    /* hero numbers */
+
+  /* Shape and space */
+  --r-lg: 28px;
+  --r-md: 20px;
+  --r-sm: 14px;
+  --tap: 48px;         /* minimum touch target */
+  --gap: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1215; --surface: #181E22; --surface-2: #222A2F; --stone: #2F2D26;
+    --lilac: #2B2540; --aqua: #133437;
+    --ink: #EEF0E5; --muted: #ABA795; --line: #2F383D;
+    --accent: #6CD2DA; --accent-ink: #7FDDE4; --on-accent: #0E1215;
+    --btn: #EEF0E5; --on-btn: #0E1215;
+    --series-left: #3FB6C0; --series-right: #A48BE6;
+    --good: #7FD39C; --good-bg: #183324; --warn: #F0B45C; --warn-bg: #3A2A12; --bad: #FF8F86; --bad-bg: #3D1C1A;
+    --scrim: rgba(0, 0, 0, .6); --shadow: none;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1215; --surface: #181E22; --surface-2: #222A2F; --stone: #2F2D26;
+  --lilac: #2B2540; --aqua: #133437;
+  --ink: #EEF0E5; --muted: #ABA795; --line: #2F383D;
+  --accent: #6CD2DA; --accent-ink: #7FDDE4; --on-accent: #0E1215;
+  --btn: #EEF0E5; --on-btn: #0E1215;
+  --series-left: #3FB6C0; --series-right: #A48BE6;
+  --good: #7FD39C; --good-bg: #183324; --warn: #F0B45C; --warn-bg: #3A2A12; --bad: #FF8F86; --bad-bg: #3D1C1A;
+  --scrim: rgba(0, 0, 0, .6); --shadow: none;
+  color-scheme: dark;
+}
