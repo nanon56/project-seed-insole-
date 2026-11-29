@@ -28,7 +28,8 @@ export function createDay() {
       steps++;
       const m = Math.floor(f.t / 60000);
       minutes.set(m, (minutes.get(m) ?? 0) + 1);
-      if (s.last != null && f.deviceMs - s.last < MAX_STRIDE_MS) strides.push(f.deviceMs - s.last);
+      const gap = s.last == null ? 0 : f.deviceMs - s.last;
+      if (gap > 0 && gap < MAX_STRIDE_MS) strides.push(gap); // gap <= 0: the insole restarted and its clock began again
       s.last = f.deviceMs;
     } else if (s.down && f.pressure.heel < OFF) s.down = false;
   }

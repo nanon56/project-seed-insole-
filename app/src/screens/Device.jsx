@@ -3,7 +3,7 @@ import { useStore } from '../store.jsx';
 import { Screen, Chip, Button, Row, Toggle, Foot, Steps } from '../components/ui.jsx';
 import Icon from '../components/Icon.jsx';
 import { device } from '../data/mock.js';
-import { sensors, useLive } from '../sensors/index.js';
+import { useLive } from '../sensors/index.js';
 import { SIDES } from '../sensors/contract.js';
 
 const SENSOR = { heel: 'Heel', arch: 'Outer arch', ball: 'Ball', toe: 'Toe', motion: 'Motion sensor' };
@@ -163,15 +163,15 @@ export function Sensors() {
 }
 
 export function Troubleshoot() {
-  const { insoles, dispatch, t, tab, go } = useStore();
+  const { insoles, connect, t, tab, go } = useStore();
   const [status, setStatus] = useState('idle');
   // One insole at a time; the screen shows done once both are back
   const side = SIDES.find((s) => !isOn(insoles, s));
   const reconnect = () => {
     setStatus('trying');
     // Called straight from the tap: real Bluetooth only opens its chooser inside one
-    sensors.connect(side)
-      .then(() => { if (side === 'right') dispatch({ type: 'demo', value: { right: 'connected' } }); setStatus('idle'); })
+    connect(side)
+      .then(() => setStatus('idle'))
       .catch(() => setStatus('failed'));
   };
 

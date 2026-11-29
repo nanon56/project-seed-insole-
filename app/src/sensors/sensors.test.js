@@ -47,6 +47,23 @@ test('two minutes of simulated walking reads as 100 even steps a minute', () => 
   assert.equal(r.pressure.left.heel, r.pressure.right.heel);
 });
 
+test('an insole restart does not hide uneven steps', () => {
+  // Strides alternate 1.0 s and 1.4 s. Halfway, the insole restarts and its clock begins again at 0.
+  const walk = (day, clock, t) => {
+    for (let i = 0; i < 60; i++) {
+      day.add({ side: 'left', t, deviceMs: clock, pressure: { heel: 90, arch: 0, ball: 0, toe: 0 } });
+      day.add({ side: 'left', t: t + 300, deviceMs: clock + 300, pressure: { heel: 0, arch: 0, ball: 0, toe: 0 } });
+      const d = i % 2 ? 1400 : 1000;
+      clock += d; t += d;
+    }
+  };
+  const steady = createDay(); walk(steady, 500000, 0); walk(steady, 572000, 72000);
+  const restarted = createDay(); walk(restarted, 500000, 0); walk(restarted, 0, 72000);
+  const want = steady.result().evenness, got = restarted.result().evenness;
+  assert.ok(want < 50, `steady evenness ${want}`);
+  assert.ok(Math.abs(got - want) <= 2, `after restart ${got}, expected about ${want}`);
+});
+
 test('no frames yet leaves measured fields undefined', () => {
   const r = createDay().result();
   assert.equal(r.steps, 0);

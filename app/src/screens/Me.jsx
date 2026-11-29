@@ -135,7 +135,8 @@ export function Notifications() {
 
 export function Report() {
   const { state, t, num, history, notify, go } = useStore();
-  const avg = (k) => history.reduce((a, d) => a + d[k], 0) / history.length;
+  // Days without a reading (balance while one insole is off) are left out, not counted as 0
+  const avg = (k) => { const v = history.map((d) => d[k]).filter((x) => x != null); return v.reduce((a, b) => a + b, 0) / v.length; };
   const first = history.slice(0, 7), last = history.slice(-7);
   const sc = (w) => Math.round(w.reduce((a, d) => a + d.score.total, 0) / w.length);
   const lines = [

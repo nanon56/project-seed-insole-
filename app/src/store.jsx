@@ -109,10 +109,12 @@ export function StoreProvider({ children }) {
     const back = () => setNav((n) => ({ ...n, stack: n.stack.slice(0, -1) }));
     const tab = (name) => setNav({ tab: name, stack: [] });
     const replace = (name, params = {}) => setNav((n) => ({ ...n, stack: [...n.stack.slice(0, -1), { name, params }] }));
+    // Every pairing and reconnect goes through here, so a reconnected right insole also resets Prototype controls
+    const connect = (side) => sensors.connect(side).then(() => { if (simulated && side === 'right') dispatch({ type: 'demo', value: { right: 'connected' } }); });
 
     return {
       state, dispatch, goals, insoles, both, today, history, change, onHold, score: history[history.length - 1].score,
-      t, l, num, nav, go, back, tab, replace, toast, notify: setToast, todayDate: TODAY,
+      t, l, num, nav, go, back, tab, replace, toast, notify: setToast, todayDate: TODAY, connect,
     };
   }, [state, nav, toast, insoles, sensorDay]);
 

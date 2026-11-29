@@ -20,9 +20,9 @@ export function LangSwitch() {
 
 // Searches for both insoles. Real Bluetooth needs a tap per insole to open the browser's chooser.
 export function Pairing({ onDone, onLater }) {
-  const { t, insoles } = useStore();
+  const { t, insoles, connect: link } = useStore();
   const [failed, setFailed] = useState(false);
-  const connect = (side) => { setFailed(false); sensors.connect(side).catch(() => setFailed(true)); };
+  const connect = (side) => { setFailed(false); link(side).catch(() => setFailed(true)); };
   useLayoutEffect(() => { if (!sensors.needsTap) SIDES.forEach(connect); }, []);
   const found = { left: insoles.left.link === 'connected', right: insoles.right.link === 'connected' };
   const both = found.left && found.right;
