@@ -275,9 +275,7 @@ export default {
   // Insoles tab, walking change
   'Insoles': 'แผ่นรอง',
   'Your day, week and month': 'รายวัน รายสัปดาห์ และรายเดือน',
-  'Inside your insoles': 'ภายในแผ่นรองของคุณ',
   'Motion sensor, in the middle of each insole': 'เซ็นเซอร์การเคลื่อนไหว อยู่กลางแผ่นรองแต่ละข้าง',
-  'Walk on the spot. The dots grow as each point takes your weight.': 'ย่ำเท้าอยู่กับที่ จุดจะขยายใหญ่ขึ้นเมื่อจุดนั้นรับน้ำหนัก',
   'Check each sensor': 'ตรวจเซ็นเซอร์ทีละตัว',
   'Walking changed': 'การเดินเปลี่ยนไป',
   'Your walking changed after {sport}': 'การเดินของคุณเปลี่ยนไปหลังเล่น{sport}',
@@ -331,4 +329,12 @@ export default {
   'Less even': 'สม่ำเสมอน้อยลง',
   'Estimate': 'ค่าประมาณ',
   'Measured by your insoles unless marked Estimated or Experimental.': 'วัดจากแผ่นรองโดยตรง ยกเว้นที่ระบุว่าประมาณการหรือทดลอง',
+  // Insole area map
+  'Where your weight goes': 'น้ำหนักของคุณลงตรงไหน',
+  'Live load on each area. Stronger colour means more weight right now.': 'แรงกดแต่ละส่วนแบบเรียลไทม์ สียิ่งเข้มยิ่งรับน้ำหนักมากในตอนนี้',
+  'Today’s average step. Stronger colour means more weight on that area.': 'ค่าเฉลี่ยต่อก้าวของวันนี้ สียิ่งเข้มยิ่งรับน้ำหนักมาก',
+  'Less': 'น้อย',
+  'More': 'มาก',
+  'Area': 'ส่วนของเท้า',
+  'Walk on the spot and watch each area light up as it takes your weight.': 'ย่ำเท้าอยู่กับที่ แล้วดูแต่ละส่วนสว่างขึ้นเมื่อรับน้ำหนัก',
 };

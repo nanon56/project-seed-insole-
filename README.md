@@ -31,7 +31,7 @@ The app is designed for phones. On a computer it shows as a phone-width column. 
 | Insights | A grid of rings for steps, walking time, walking rhythm, left–right balance, foot pressure at 4 points per foot, foot posture, step evenness and distance, each with a two-word status. Each has a detail page with a 7-day chart, what it means and what helps |
 | Activities | Link to History, today's plan built from the weakest score part, library of 7 activities, detail with reason, steps and safety note, guided timer, done screen with score and goal update |
 | History (from Activities) | Day (steps by hour), week (tap a day, this week against last week, what changed, next-week suggestion), month (weekly averages, score trend, goal progress) |
-| Insoles (tab) | Both insoles drawn with all 10 sensors numbered where they sit, with simulated live load, then each insole's connection, battery and sync time, sensor screen with all 10 sensors and simulated live readings, sensor check, connection help, pairing, insole settings |
+| Insoles (tab) | Both insoles split into four areas (toe, ball, outer arch, heel), each shaded by how much weight it takes on an average step or, with live readings on, right now, then each insole's connection, battery and sync time, sensor screen with all 10 sensors and simulated live readings, sensor check, connection help, pairing, insole settings |
 | Me | Profile, goals, privacy and sharing, share a 4-week report, notifications, membership, language, appearance, prototype controls |
 
 The five main journeys all click through: first-time setup, understanding a metric, doing a recommended activity, fixing a disconnected insole, and reviewing the week.

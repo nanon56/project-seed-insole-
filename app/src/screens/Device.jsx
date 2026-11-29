@@ -14,32 +14,44 @@ function sideState(state, side) {
 
 // Both insoles drawn with every sensor where it sits, optionally with simulated live load
 function InsoleMap() {
-  const { state, t, go } = useStore();
+  const { state, t, go, today } = useStore();
   const [live, setLive] = useState(false);
   const v = useLive(live);
   const rightOn = state.demo.right !== 'off';
-  const map = (on) => Object.fromEntries(Object.keys(SENSOR).map((k) => [k, on ? 'ok' : 'off']));
+  // Not live: today's average share of each step per area, scaled so the busiest area reads darkest
+  const load = (side) => (live ? v : Object.fromEntries(Object.entries(today.pressure[side]).map(([k, x]) => [k, x * 2.5])));
+  const shown = (side, k) => (side === 'right' && !rightOn ? '–' : live ? `${v[k]}` : `${today.pressure[side][k]}%`);
   return (
     <>
     <section className="card">
-      <p className="card-title">{t('Inside your insoles')}</p>
+      <p className="card-title">{t('Where your weight goes')}</p>
+      <p className="meta">{live ? t('Live load on each area. Stronger colour means more weight right now.') : t('Today’s average step. Stronger colour means more weight on that area.')}</p>
       <div className="feet feet--map">
         {['left', 'right'].map((side) => {
           const on = side === 'left' || rightOn;
           return (
             <figure key={side}>
-              <Foot side={side} size={112} map={map(on)} live={live && on ? v : null} dashed={!on} />
+              <Foot side={side} size={116} map={{ on, load: load(side) }} dashed={!on} />
               <figcaption>{t(side === 'left' ? 'Left' : 'Right')}{!on && ` · ${t('No signal')}`}</figcaption>
             </figure>
           );
         })}
       </div>
-      <ol className="sensor-key">
-        {['toe', 'ball', 'arch', 'heel'].map((k, i) => <li key={k}><span className="sensor-num">{i + 1}</span>{t(SENSOR[k])}</li>)}
-        <li className="wide"><span className="sensor-num sensor-num--motion" aria-hidden="true" />{t('Motion sensor, in the middle of each insole')}</li>
-      </ol>
+      <p className="scale-key">{t('Less')}<i aria-hidden="true" />{t('More')}</p>
+      <table className="area-table">
+        <thead><tr><th>{t('Area')}</th><th>{t('Left')}</th><th>{t('Right')}</th></tr></thead>
+        <tbody>
+          {['toe', 'ball', 'arch', 'heel'].map((k, i) => (
+            <tr key={k}>
+              <th><span className="area-name"><span className="sensor-num">{i + 1}</span>{t(SENSOR[k])}</span></th>
+              <td>{shown('left', k)}</td><td>{shown('right', k)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="motion-key"><i aria-hidden="true" />{t('Motion sensor, in the middle of each insole')}</p>
     </section>
-    <Toggle id="map-live" label={t('Show live readings')} sub={t('Walk on the spot. The dots grow as each point takes your weight.')} checked={live} onChange={setLive} />
+    <Toggle id="map-live" label={t('Show live readings')} sub={t('Walk on the spot and watch each area light up as it takes your weight.')} checked={live} onChange={setLive} />
     <Button kind="secondary" icon="sensor" onClick={() => go('sensors')}>{t('Check each sensor')}</Button>
     </>
   );
