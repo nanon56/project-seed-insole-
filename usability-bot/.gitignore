@@ -1,0 +1,4 @@
+out/*.png
+out/*.pptx
+out/*.html
+out/run.log
