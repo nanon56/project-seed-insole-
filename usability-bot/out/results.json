@@ -1,0 +1,1819 @@
+{
+  "simulated": true,
+  "generated": "2026-11-30T18:34:24.823Z",
+  "testers": [
+    {
+      "id": "B01",
+      "age": 68,
+      "gender": "M",
+      "phone": "Android, daily",
+      "active": "Ballroom dancing, 1× a week",
+      "tasks": [
+        {
+          "task": "T1",
+          "result": "✓",
+          "time": 104,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T2",
+          "result": "✓",
+          "time": 13,
+          "errors": 0,
+          "seq": 7,
+          "answer": "67, Left–right balance",
+          "wrongTaps": []
+        },
+        {
+          "task": "T3",
+          "result": "✓",
+          "time": 31,
+          "errors": 0,
+          "seq": 6,
+          "answer": "Left (38% vs 27%)",
+          "wrongTaps": []
+        },
+        {
+          "task": "T4",
+          "result": "✓",
+          "time": 23,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T5",
+          "result": "✓",
+          "time": 83,
+          "errors": 10,
+          "seq": 1,
+          "answer": null,
+          "wrongTaps": [
+            "“See what changed” instead of Activities tab",
+            "“Movement Score 67, see details” instead of Activities tab",
+            "“Your walking changed after basketball” instead of Activities tab",
+            "“Easy park walk” instead of Balance activity row",
+            "“Calf raises” instead of Balance activity row"
+          ]
+        }
+      ],
+      "errors": 10,
+      "seqAvg": 5.6,
+      "sus": 55,
+      "problem": "T5: “See what changed” instead of Activities tab (+4 more)"
+    },
+    {
+      "id": "B02",
+      "age": 61,
+      "gender": "F",
+      "phone": "iPhone, daily + smartwatch",
+      "active": "Swimming, 4× a week",
+      "tasks": [
+        {
+          "task": "T1",
+          "result": "✓",
+          "time": 90,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T2",
+          "result": "✓",
+          "time": 11,
+          "errors": 0,
+          "seq": 7,
+          "answer": "67, Left–right balance",
+          "wrongTaps": []
+        },
+        {
+          "task": "T3",
+          "result": "✓",
+          "time": 44,
+          "errors": 4,
+          "seq": 2,
+          "answer": "Left (38% vs 27%)",
+          "wrongTaps": [
+            "“Me” instead of Insights tab",
+            "“See steps” instead of Insights tab"
+          ]
+        },
+        {
+          "task": "T4",
+          "result": "✓",
+          "time": 21,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T5",
+          "result": "✓",
+          "time": 47,
+          "errors": 4,
+          "seq": 2,
+          "answer": null,
+          "wrongTaps": [
+            "“Both insoles connected” instead of Activities tab",
+            "“Chair sit-to-stand” instead of Balance activity row"
+          ]
+        }
+      ],
+      "errors": 8,
+      "seqAvg": 5,
+      "sus": 50,
+      "problem": "T3: “Me” instead of Insights tab (+1 more)"
+    },
+    {
+      "id": "B03",
+      "age": 64,
+      "gender": "M",
+      "phone": "iPhone, daily + mobile banking",
+      "active": "Tennis, 3× a week",
+      "tasks": [
+        {
+          "task": "T1",
+          "result": "✓",
+          "time": 125,
+          "errors": 3,
+          "seq": 4,
+          "answer": null,
+          "wrongTaps": [
+            "“Back” instead of Fill profile",
+            "typed a two-digit birth year"
+          ]
+        },
+        {
+          "task": "T2",
+          "result": "✓",
+          "time": 13,
+          "errors": 0,
+          "seq": 7,
+          "answer": "67, Left–right balance",
+          "wrongTaps": []
+        },
+        {
+          "task": "T3",
+          "result": "✓",
+          "time": 51,
+          "errors": 4,
+          "seq": 1,
+          "answer": "Left (38% vs 27%)",
+          "wrongTaps": [
+            "“Start activity” instead of Insights tab",
+            "“Activities” instead of Insights tab"
+          ]
+        },
+        {
+          "task": "T4",
+          "result": "✓",
+          "time": 24,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T5",
+          "result": "✓",
+          "time": 73,
+          "errors": 8,
+          "seq": 1,
+          "answer": null,
+          "wrongTaps": [
+            "“Movement Score 67, see details” instead of Activities tab",
+            "“Insights” instead of Activities tab",
+            "“Brisk walk” instead of Balance activity row",
+            "“Today” instead of Balance activity row"
+          ]
+        }
+      ],
+      "errors": 15,
+      "seqAvg": 4,
+      "sus": 30,
+      "problem": "T5: “Movement Score 67, see details” instead of Activities tab (+3 more)"
+    },
+    {
+      "id": "B04",
+      "age": 63,
+      "gender": "F",
+      "phone": "Android, daily",
+      "active": "Swimming, 3× a week",
+      "tasks": [
+        {
+          "task": "T1",
+          "result": "✓",
+          "time": 104,
+          "errors": 1,
+          "seq": 6,
+          "answer": null,
+          "wrongTaps": [
+            "typed a two-digit birth year"
+          ]
+        },
+        {
+          "task": "T2",
+          "result": "✓",
+          "time": 11,
+          "errors": 0,
+          "seq": 7,
+          "answer": "67, Left–right balance",
+          "wrongTaps": []
+        },
+        {
+          "task": "T3",
+          "result": "✓",
+          "time": 55,
+          "errors": 6,
+          "seq": 1,
+          "answer": "Left (38% vs 27%)",
+          "wrongTaps": [
+            "“Your walking changed after basketball” instead of Insights tab",
+            "“Start activity” instead of Insights tab",
+            "“Insoles” instead of Insights tab"
+          ]
+        },
+        {
+          "task": "T4",
+          "result": "✓",
+          "time": 30,
+          "errors": 2,
+          "seq": 5,
+          "answer": null,
+          "wrongTaps": [
+            "“Insights” instead of Walking changed card"
+          ]
+        },
+        {
+          "task": "T5",
+          "result": "✓",
+          "time": 69,
+          "errors": 8,
+          "seq": 1,
+          "answer": null,
+          "wrongTaps": [
+            "“Easy park walk” instead of Balance activity row",
+            "“Today” instead of Balance activity row",
+            "“History” instead of Balance activity row",
+            "“Me” instead of Balance activity row"
+          ]
+        }
+      ],
+      "errors": 17,
+      "seqAvg": 4,
+      "sus": 30,
+      "problem": "T5: “Easy park walk” instead of Balance activity row (+3 more)"
+    },
+    {
+      "id": "B05",
+      "age": 61,
+      "gender": "M",
+      "phone": "iPhone, daily + mobile banking",
+      "active": "Swimming, 3× a week",
+      "tasks": [
+        {
+          "task": "T1",
+          "result": "✓",
+          "time": 99,
+          "errors": 2,
+          "seq": 5,
+          "answer": null,
+          "wrongTaps": [
+            "“Back” instead of Fill profile"
+          ]
+        },
+        {
+          "task": "T2",
+          "result": "✓",
+          "time": 12,
+          "errors": 0,
+          "seq": 7,
+          "answer": "67, Left–right balance",
+          "wrongTaps": []
+        },
+        {
+          "task": "T3",
+          "result": "✓",
+          "time": 44,
+          "errors": 4,
+          "seq": 2,
+          "answer": "Left (38% vs 27%)",
+          "wrongTaps": [
+            "“Start activity” instead of Insights tab",
+            "“Your walking changed after basketball” instead of Insights tab"
+          ]
+        },
+        {
+          "task": "T4",
+          "result": "✓",
+          "time": 21,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T5",
+          "result": "✓",
+          "time": 30,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        }
+      ],
+      "errors": 6,
+      "seqAvg": 5.6,
+      "sus": 55,
+      "problem": "T3: “Start activity” instead of Insights tab (+1 more)"
+    },
+    {
+      "id": "B06",
+      "age": 64,
+      "gender": "F",
+      "phone": "iPhone, daily + mobile banking",
+      "active": "Basketball, 4× a week",
+      "tasks": [
+        {
+          "task": "T1",
+          "result": "✓",
+          "time": 106,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T2",
+          "result": "✓",
+          "time": 13,
+          "errors": 0,
+          "seq": 7,
+          "answer": "67, Left–right balance",
+          "wrongTaps": []
+        },
+        {
+          "task": "T3",
+          "result": "✓",
+          "time": 41,
+          "errors": 2,
+          "seq": 4,
+          "answer": "Left (38% vs 27%)",
+          "wrongTaps": [
+            "“See steps” instead of Insights tab"
+          ]
+        },
+        {
+          "task": "T4",
+          "result": "✓",
+          "time": 33,
+          "errors": 2,
+          "seq": 5,
+          "answer": null,
+          "wrongTaps": [
+            "“Back” instead of A little sore"
+          ]
+        },
+        {
+          "task": "T5",
+          "result": "✓",
+          "time": 44,
+          "errors": 2,
+          "seq": 4,
+          "answer": null,
+          "wrongTaps": [
+            "“Movement Score 67, see details” instead of Activities tab"
+          ]
+        }
+      ],
+      "errors": 6,
+      "seqAvg": 5.4,
+      "sus": 52.5,
+      "problem": "T3: “See steps” instead of Insights tab"
+    },
+    {
+      "id": "B07",
+      "age": 63,
+      "gender": "M",
+      "phone": "Android, daily",
+      "active": "Swimming, 5× a week",
+      "tasks": [
+        {
+          "task": "T1",
+          "result": "✓",
+          "time": 97,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T2",
+          "result": "✓",
+          "time": 12,
+          "errors": 0,
+          "seq": 7,
+          "answer": "67, Left–right balance",
+          "wrongTaps": []
+        },
+        {
+          "task": "T3",
+          "result": "✓",
+          "time": 47,
+          "errors": 4,
+          "seq": 2,
+          "answer": "Left (38% vs 27%)",
+          "wrongTaps": [
+            "“Insoles” instead of Insights tab",
+            "“See steps” instead of Insights tab"
+          ]
+        },
+        {
+          "task": "T4",
+          "result": "✓",
+          "time": 33,
+          "errors": 2,
+          "seq": 5,
+          "answer": null,
+          "wrongTaps": [
+            "“Feels fine” instead of A little sore"
+          ]
+        },
+        {
+          "task": "T5",
+          "result": "~",
+          "time": 119,
+          "errors": 18,
+          "seq": 1,
+          "answer": null,
+          "wrongTaps": [
+            "“Both insoles connected” instead of Activities tab",
+            "“Movement Score 67, see details” instead of Activities tab",
+            "“Me” instead of Activities tab",
+            "“See what changed” instead of Balance activity row",
+            "“History” instead of Balance activity row",
+            "“Today” instead of Balance activity row",
+            "“Brisk walk” instead of Balance activity row",
+            "“Calf raises” instead of Balance activity row",
+            "“Ankle circles and arch lifts” instead of Balance activity row"
+          ]
+        }
+      ],
+      "errors": 24,
+      "seqAvg": 4.4,
+      "sus": 12.5,
+      "problem": "T5: “Both insoles connected” instead of Activities tab (+8 more)"
+    },
+    {
+      "id": "B08",
+      "age": 69,
+      "gender": "F",
+      "phone": "iPhone, daily + mobile banking",
+      "active": "Swimming, 1× a week",
+      "tasks": [
+        {
+          "task": "T1",
+          "result": "✓",
+          "time": 88,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T2",
+          "result": "✓",
+          "time": 12,
+          "errors": 0,
+          "seq": 7,
+          "answer": "67, Left–right balance",
+          "wrongTaps": []
+        },
+        {
+          "task": "T3",
+          "result": "✓",
+          "time": 58,
+          "errors": 8,
+          "seq": 1,
+          "answer": "Left (38% vs 27%)",
+          "wrongTaps": [
+            "“Insoles” instead of Insights tab",
+            "“Both insoles connected” instead of Insights tab",
+            "“See steps” instead of Insights tab",
+            "“Me” instead of Insights tab"
+          ]
+        },
+        {
+          "task": "T4",
+          "result": "✓",
+          "time": 19,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T5",
+          "result": "✓",
+          "time": 71,
+          "errors": 10,
+          "seq": 1,
+          "answer": null,
+          "wrongTaps": [
+            "“See what changed” instead of Balance activity row",
+            "“Single-leg stand at the counter” instead of Balance activity row",
+            "“Insights” instead of Balance activity row",
+            "“Brisk walk” instead of Balance activity row",
+            "“Me” instead of Start activity"
+          ]
+        }
+      ],
+      "errors": 18,
+      "seqAvg": 4.6,
+      "sus": 22.5,
+      "problem": "T5: “See what changed” instead of Balance activity row (+4 more)"
+    },
+    {
+      "id": "B09",
+      "age": 68,
+      "gender": "M",
+      "phone": "iPhone, daily",
+      "active": "Cycling, 3× a week",
+      "tasks": [
+        {
+          "task": "T1",
+          "result": "✓",
+          "time": 109,
+          "errors": 2,
+          "seq": 5,
+          "answer": null,
+          "wrongTaps": [
+            "“Back” instead of Pick interests"
+          ]
+        },
+        {
+          "task": "T2",
+          "result": "✓",
+          "time": 12,
+          "errors": 0,
+          "seq": 7,
+          "answer": "67, Left–right balance",
+          "wrongTaps": []
+        },
+        {
+          "task": "T3",
+          "result": "✓",
+          "time": 83,
+          "errors": 12,
+          "seq": 1,
+          "answer": "Left (38% vs 27%)",
+          "wrongTaps": [
+            "“Movement Score 67, see details” instead of Insights tab",
+            "“Me” instead of Insights tab",
+            "“Start activity” instead of Insights tab",
+            "“Insoles” instead of Insights tab",
+            "“Step evenness” instead of Foot pressure tile",
+            "“Walking rhythm” instead of Foot pressure tile"
+          ]
+        },
+        {
+          "task": "T4",
+          "result": "✓",
+          "time": 23,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T5",
+          "result": "✓",
+          "time": 33,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        }
+      ],
+      "errors": 14,
+      "seqAvg": 5.4,
+      "sus": 35,
+      "problem": "T3: “Movement Score 67, see details” instead of Insights tab (+5 more)"
+    },
+    {
+      "id": "B10",
+      "age": 67,
+      "gender": "F",
+      "phone": "iPhone, daily + mobile banking",
+      "active": "Basketball, 4× a week",
+      "tasks": [
+        {
+          "task": "T1",
+          "result": "✓",
+          "time": 91,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T2",
+          "result": "✓",
+          "time": 12,
+          "errors": 0,
+          "seq": 7,
+          "answer": "67, Left–right balance",
+          "wrongTaps": []
+        },
+        {
+          "task": "T3",
+          "result": "✓",
+          "time": 28,
+          "errors": 0,
+          "seq": 6,
+          "answer": "Left (38% vs 27%)",
+          "wrongTaps": []
+        },
+        {
+          "task": "T4",
+          "result": "✓",
+          "time": 21,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T5",
+          "result": "✓",
+          "time": 57,
+          "errors": 6,
+          "seq": 1,
+          "answer": null,
+          "wrongTaps": [
+            "“Brisk walk” instead of Balance activity row",
+            "“Today” instead of Balance activity row",
+            "“Easy park walk” instead of Balance activity row"
+          ]
+        }
+      ],
+      "errors": 6,
+      "seqAvg": 5.6,
+      "sus": 60,
+      "problem": "T5: “Brisk walk” instead of Balance activity row (+2 more)"
+    },
+    {
+      "id": "B11",
+      "age": 64,
+      "gender": "M",
+      "phone": "Android, daily + mobile banking",
+      "active": "Ballroom dancing, 2× a week",
+      "tasks": [
+        {
+          "task": "T1",
+          "result": "✓",
+          "time": 88,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T2",
+          "result": "✓",
+          "time": 11,
+          "errors": 0,
+          "seq": 7,
+          "answer": "67, Left–right balance",
+          "wrongTaps": []
+        },
+        {
+          "task": "T3",
+          "result": "✓",
+          "time": 40,
+          "errors": 4,
+          "seq": 2,
+          "answer": "Left (38% vs 27%)",
+          "wrongTaps": [
+            "“Both insoles connected” instead of Insights tab",
+            "“Your walking changed after basketball” instead of Insights tab"
+          ]
+        },
+        {
+          "task": "T4",
+          "result": "✓",
+          "time": 19,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T5",
+          "result": "✓",
+          "time": 37,
+          "errors": 2,
+          "seq": 5,
+          "answer": null,
+          "wrongTaps": [
+            "“Ankle circles and arch lifts” instead of Balance activity row"
+          ]
+        }
+      ],
+      "errors": 6,
+      "seqAvg": 5.6,
+      "sus": 60,
+      "problem": "T3: “Both insoles connected” instead of Insights tab (+1 more)"
+    },
+    {
+      "id": "B12",
+      "age": 70,
+      "gender": "F",
+      "phone": "Android, daily + fitness app",
+      "active": "Basketball, 2× a week",
+      "tasks": [
+        {
+          "task": "T1",
+          "result": "✓",
+          "time": 100,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T2",
+          "result": "✓",
+          "time": 13,
+          "errors": 0,
+          "seq": 7,
+          "answer": "67, Left–right balance",
+          "wrongTaps": []
+        },
+        {
+          "task": "T3",
+          "result": "✓",
+          "time": 31,
+          "errors": 0,
+          "seq": 6,
+          "answer": "Left (38% vs 27%)",
+          "wrongTaps": []
+        },
+        {
+          "task": "T4",
+          "result": "✓",
+          "time": 23,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T5",
+          "result": "✓",
+          "time": 59,
+          "errors": 6,
+          "seq": 1,
+          "answer": null,
+          "wrongTaps": [
+            "“Both insoles connected” instead of Activities tab",
+            "“See what changed” instead of Balance activity row",
+            "“Easy park walk” instead of Balance activity row"
+          ]
+        }
+      ],
+      "errors": 6,
+      "seqAvg": 5.6,
+      "sus": 52.5,
+      "problem": "T5: “Both insoles connected” instead of Activities tab (+2 more)"
+    },
+    {
+      "id": "B13",
+      "age": 63,
+      "gender": "M",
+      "phone": "iPhone, daily + fitness app",
+      "active": "Tennis, 5× a week",
+      "tasks": [
+        {
+          "task": "T1",
+          "result": "✓",
+          "time": 113,
+          "errors": 2,
+          "seq": 5,
+          "answer": null,
+          "wrongTaps": [
+            "“Back” instead of Pick interests"
+          ]
+        },
+        {
+          "task": "T2",
+          "result": "✓",
+          "time": 13,
+          "errors": 0,
+          "seq": 7,
+          "answer": "67, Left–right balance",
+          "wrongTaps": []
+        },
+        {
+          "task": "T3",
+          "result": "~",
+          "time": 95,
+          "errors": 12,
+          "seq": 1,
+          "answer": "Left (38% vs 27%)",
+          "wrongTaps": [
+            "“Activities” instead of Insights tab",
+            "“Both insoles connected” instead of Insights tab",
+            "“Start activity” instead of Insights tab",
+            "“Me” instead of Insights tab",
+            "“Movement Score 67, see details” instead of Insights tab",
+            "“Your walking changed after basketball” instead of Insights tab"
+          ]
+        },
+        {
+          "task": "T4",
+          "result": "✓",
+          "time": 33,
+          "errors": 2,
+          "seq": 5,
+          "answer": null,
+          "wrongTaps": [
+            "“Back” instead of A little sore"
+          ]
+        },
+        {
+          "task": "T5",
+          "result": "✓",
+          "time": 55,
+          "errors": 4,
+          "seq": 2,
+          "answer": null,
+          "wrongTaps": [
+            "“Brisk walk” instead of Balance activity row",
+            "“Easy park walk” instead of Balance activity row"
+          ]
+        }
+      ],
+      "errors": 20,
+      "seqAvg": 4,
+      "sus": 17.5,
+      "problem": "T3: “Activities” instead of Insights tab (+5 more)"
+    },
+    {
+      "id": "B14",
+      "age": 60,
+      "gender": "F",
+      "phone": "Android, daily + fitness app",
+      "active": "Golf, 1× a week",
+      "tasks": [
+        {
+          "task": "T1",
+          "result": "✓",
+          "time": 97,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T2",
+          "result": "✓",
+          "time": 12,
+          "errors": 0,
+          "seq": 7,
+          "answer": "67, Left–right balance",
+          "wrongTaps": []
+        },
+        {
+          "task": "T3",
+          "result": "✓",
+          "time": 37,
+          "errors": 2,
+          "seq": 4,
+          "answer": "Left (38% vs 27%)",
+          "wrongTaps": [
+            "“Start activity” instead of Insights tab"
+          ]
+        },
+        {
+          "task": "T4",
+          "result": "✓",
+          "time": 51,
+          "errors": 6,
+          "seq": 1,
+          "answer": null,
+          "wrongTaps": [
+            "“Insoles” instead of A little sore",
+            "“Feels fine” instead of A little sore",
+            "“Back” instead of A little sore"
+          ]
+        },
+        {
+          "task": "T5",
+          "result": "✓",
+          "time": 48,
+          "errors": 4,
+          "seq": 2,
+          "answer": null,
+          "wrongTaps": [
+            "“Movement Score 67, see details” instead of Activities tab",
+            "“Ankle circles and arch lifts” instead of Balance activity row"
+          ]
+        }
+      ],
+      "errors": 12,
+      "seqAvg": 4.2,
+      "sus": 42.5,
+      "problem": "T4: “Insoles” instead of A little sore (+2 more)"
+    },
+    {
+      "id": "B15",
+      "age": 61,
+      "gender": "M",
+      "phone": "Android, daily",
+      "active": "Ballroom dancing, 4× a week",
+      "tasks": [
+        {
+          "task": "T1",
+          "result": "✓",
+          "time": 96,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T2",
+          "result": "✓",
+          "time": 12,
+          "errors": 0,
+          "seq": 7,
+          "answer": "67, Left–right balance",
+          "wrongTaps": []
+        },
+        {
+          "task": "T3",
+          "result": "✓",
+          "time": 37,
+          "errors": 2,
+          "seq": 4,
+          "answer": "Left (38% vs 27%)",
+          "wrongTaps": [
+            "“Me” instead of Insights tab"
+          ]
+        },
+        {
+          "task": "T4",
+          "result": "✓",
+          "time": 40,
+          "errors": 4,
+          "seq": 3,
+          "answer": null,
+          "wrongTaps": [
+            "“Movement Score 67, see details” instead of Walking changed card",
+            "“Feels fine” instead of A little sore"
+          ]
+        },
+        {
+          "task": "T5",
+          "result": "✓",
+          "time": 41,
+          "errors": 2,
+          "seq": 4,
+          "answer": null,
+          "wrongTaps": [
+            "“Today” instead of Balance activity row"
+          ]
+        }
+      ],
+      "errors": 8,
+      "seqAvg": 5,
+      "sus": 47.5,
+      "problem": "T4: “Movement Score 67, see details” instead of Walking changed card (+1 more)"
+    },
+    {
+      "id": "B16",
+      "age": 62,
+      "gender": "F",
+      "phone": "iPhone, daily + fitness app",
+      "active": "Tai chi, 2× a week",
+      "tasks": [
+        {
+          "task": "T1",
+          "result": "✓",
+          "time": 101,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T2",
+          "result": "✓",
+          "time": 12,
+          "errors": 0,
+          "seq": 7,
+          "answer": "67, Left–right balance",
+          "wrongTaps": []
+        },
+        {
+          "task": "T3",
+          "result": "✓",
+          "time": 48,
+          "errors": 4,
+          "seq": 2,
+          "answer": "Left (38% vs 27%)",
+          "wrongTaps": [
+            "“Movement Score 67, see details” instead of Insights tab",
+            "“Start activity” instead of Insights tab"
+          ]
+        },
+        {
+          "task": "T4",
+          "result": "✓",
+          "time": 24,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T5",
+          "result": "✓",
+          "time": 34,
+          "errors": 0,
+          "seq": 6,
+          "answer": null,
+          "wrongTaps": []
+        }
+      ],
+      "errors": 4,
+      "seqAvg": 5.8,
+      "sus": 57.5,
+      "problem": "T3: “Movement Score 67, see details” instead of Insights tab (+1 more)"
+    },
+    {
+      "id": "B17",
+      "age": 70,
+      "gender": "M",
+      "phone": "iPhone, daily + smartwatch",
+      "active": "Tai chi, 2× a week",
+      "tasks": [
+        {
+          "task": "T1",
+          "result": "✓",
+          "time": 99,
+          "errors": 1,
+          "seq": 6,
+          "answer": null,
+          "wrongTaps": [
+            "typed a two-digit birth year"
+          ]
+        },
+        {
+          "task": "T2",
+          "result": "✓",
+          "time": 11,
+          "errors": 0,
+          "seq": 7,
+          "answer": "67, Left–right balance",
+          "wrongTaps": []
+        },
+        {
+          "task": "T3",
+          "result": "✓",
+          "time": 35,
+          "errors": 2,
+          "seq": 4,
+          "answer": "Left (38% vs 27%)",
+          "wrongTaps": [
+            "“Start activity” instead of Insights tab"
+          ]
+        },
+        {
+          "task": "T4",
+          "result": "✓",
+          "time": 20,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T5",
+          "result": "✓",
+          "time": 54,
+          "errors": 6,
+          "seq": 1,
+          "answer": null,
+          "wrongTaps": [
+            "“Both insoles connected” instead of Activities tab",
+            "“See what changed” instead of Balance activity row",
+            "“Today” instead of Balance activity row"
+          ]
+        }
+      ],
+      "errors": 9,
+      "seqAvg": 5,
+      "sus": 47.5,
+      "problem": "T5: “Both insoles connected” instead of Activities tab (+2 more)"
+    },
+    {
+      "id": "B18",
+      "age": 62,
+      "gender": "F",
+      "phone": "iPhone, daily",
+      "active": "Golf, 3× a week",
+      "tasks": [
+        {
+          "task": "T1",
+          "result": "✓",
+          "time": 88,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T2",
+          "result": "✓",
+          "time": 11,
+          "errors": 0,
+          "seq": 7,
+          "answer": "67, Left–right balance",
+          "wrongTaps": []
+        },
+        {
+          "task": "T3",
+          "result": "✓",
+          "time": 25,
+          "errors": 0,
+          "seq": 7,
+          "answer": "Left (38% vs 27%)",
+          "wrongTaps": []
+        },
+        {
+          "task": "T4",
+          "result": "✓",
+          "time": 20,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T5",
+          "result": "✓",
+          "time": 61,
+          "errors": 8,
+          "seq": 1,
+          "answer": null,
+          "wrongTaps": [
+            "“Insights” instead of Balance activity row",
+            "“See what changed” instead of Balance activity row",
+            "“Brisk walk” instead of Balance activity row",
+            "“Easy park walk” instead of Balance activity row"
+          ]
+        }
+      ],
+      "errors": 8,
+      "seqAvg": 5.8,
+      "sus": 50,
+      "problem": "T5: “Insights” instead of Balance activity row (+3 more)"
+    },
+    {
+      "id": "B19",
+      "age": 67,
+      "gender": "M",
+      "phone": "iPhone, daily + mobile banking",
+      "active": "Ballroom dancing, 5× a week",
+      "tasks": [
+        {
+          "task": "T1",
+          "result": "✓",
+          "time": 91,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T2",
+          "result": "✓",
+          "time": 12,
+          "errors": 0,
+          "seq": 7,
+          "answer": "67, Left–right balance",
+          "wrongTaps": []
+        },
+        {
+          "task": "T3",
+          "result": "✓",
+          "time": 27,
+          "errors": 0,
+          "seq": 6,
+          "answer": "Left (38% vs 27%)",
+          "wrongTaps": []
+        },
+        {
+          "task": "T4",
+          "result": "✓",
+          "time": 21,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T5",
+          "result": "✓",
+          "time": 30,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        }
+      ],
+      "errors": 0,
+      "seqAvg": 6.8,
+      "sus": 72.5,
+      "problem": "No wrong taps"
+    },
+    {
+      "id": "B20",
+      "age": 60,
+      "gender": "F",
+      "phone": "Android, daily + smartwatch",
+      "active": "Tai chi, 1× a week",
+      "tasks": [
+        {
+          "task": "T1",
+          "result": "✓",
+          "time": 110,
+          "errors": 4,
+          "seq": 4,
+          "answer": null,
+          "wrongTaps": [
+            "“Back” instead of Fill profile",
+            "“Back” instead of Pick interests"
+          ]
+        },
+        {
+          "task": "T2",
+          "result": "✓",
+          "time": 12,
+          "errors": 0,
+          "seq": 7,
+          "answer": "67, Left–right balance",
+          "wrongTaps": []
+        },
+        {
+          "task": "T3",
+          "result": "✓",
+          "time": 35,
+          "errors": 2,
+          "seq": 4,
+          "answer": "Left (38% vs 27%)",
+          "wrongTaps": [
+            "“Both insoles connected” instead of Insights tab"
+          ]
+        },
+        {
+          "task": "T4",
+          "result": "✓",
+          "time": 32,
+          "errors": 2,
+          "seq": 5,
+          "answer": null,
+          "wrongTaps": [
+            "“Insoles” instead of A little sore"
+          ]
+        },
+        {
+          "task": "T5",
+          "result": "✓",
+          "time": 39,
+          "errors": 2,
+          "seq": 5,
+          "answer": null,
+          "wrongTaps": [
+            "“Ankle circles and arch lifts” instead of Balance activity row"
+          ]
+        }
+      ],
+      "errors": 10,
+      "seqAvg": 5,
+      "sus": 42.5,
+      "problem": "T1: “Back” instead of Fill profile (+1 more)"
+    },
+    {
+      "id": "B21",
+      "age": 61,
+      "gender": "M",
+      "phone": "Android, daily + smartwatch",
+      "active": "Tai chi, 1× a week",
+      "tasks": [
+        {
+          "task": "T1",
+          "result": "✓",
+          "time": 91,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T2",
+          "result": "✓",
+          "time": 11,
+          "errors": 0,
+          "seq": 7,
+          "answer": "67, Left–right balance",
+          "wrongTaps": []
+        },
+        {
+          "task": "T3",
+          "result": "✓",
+          "time": 51,
+          "errors": 6,
+          "seq": 1,
+          "answer": "Left (38% vs 27%)",
+          "wrongTaps": [
+            "“Movement Score 67, see details” instead of Insights tab",
+            "“Both insoles connected” instead of Insights tab",
+            "“Start activity” instead of Insights tab"
+          ]
+        },
+        {
+          "task": "T4",
+          "result": "✓",
+          "time": 30,
+          "errors": 2,
+          "seq": 5,
+          "answer": null,
+          "wrongTaps": [
+            "“Start activity” instead of Walking changed card"
+          ]
+        },
+        {
+          "task": "T5",
+          "result": "✓",
+          "time": 50,
+          "errors": 4,
+          "seq": 2,
+          "answer": null,
+          "wrongTaps": [
+            "“Calf raises” instead of Balance activity row",
+            "“Chair sit-to-stand” instead of Balance activity row"
+          ]
+        }
+      ],
+      "errors": 12,
+      "seqAvg": 4.4,
+      "sus": 40,
+      "problem": "T3: “Movement Score 67, see details” instead of Insights tab (+2 more)"
+    },
+    {
+      "id": "B22",
+      "age": 70,
+      "gender": "F",
+      "phone": "iPhone, daily",
+      "active": "Ballroom dancing, 5× a week",
+      "tasks": [
+        {
+          "task": "T1",
+          "result": "✓",
+          "time": 98,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T2",
+          "result": "✓",
+          "time": 12,
+          "errors": 0,
+          "seq": 7,
+          "answer": "67, Left–right balance",
+          "wrongTaps": []
+        },
+        {
+          "task": "T3",
+          "result": "✓",
+          "time": 29,
+          "errors": 0,
+          "seq": 6,
+          "answer": "Left (38% vs 27%)",
+          "wrongTaps": []
+        },
+        {
+          "task": "T4",
+          "result": "✓",
+          "time": 23,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T5",
+          "result": "✓",
+          "time": 82,
+          "errors": 10,
+          "seq": 1,
+          "answer": null,
+          "wrongTaps": [
+            "“Today” instead of Balance activity row",
+            "“See what changed” instead of Balance activity row",
+            "“Calf raises” instead of Balance activity row",
+            "“Brisk walk” instead of Balance activity row",
+            "“Easy park walk” instead of Balance activity row"
+          ]
+        }
+      ],
+      "errors": 10,
+      "seqAvg": 5.6,
+      "sus": 50,
+      "problem": "T5: “Today” instead of Balance activity row (+4 more)"
+    },
+    {
+      "id": "B23",
+      "age": 69,
+      "gender": "M",
+      "phone": "Android, daily",
+      "active": "Yoga, 4× a week",
+      "tasks": [
+        {
+          "task": "T1",
+          "result": "✓",
+          "time": 104,
+          "errors": 1,
+          "seq": 6,
+          "answer": null,
+          "wrongTaps": [
+            "typed a two-digit birth year"
+          ]
+        },
+        {
+          "task": "T2",
+          "result": "✓",
+          "time": 12,
+          "errors": 0,
+          "seq": 7,
+          "answer": "67, Left–right balance",
+          "wrongTaps": []
+        },
+        {
+          "task": "T3",
+          "result": "✓",
+          "time": 37,
+          "errors": 2,
+          "seq": 4,
+          "answer": "Left (38% vs 27%)",
+          "wrongTaps": [
+            "“Activities” instead of Insights tab"
+          ]
+        },
+        {
+          "task": "T4",
+          "result": "✓",
+          "time": 22,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T5",
+          "result": "✓",
+          "time": 40,
+          "errors": 2,
+          "seq": 5,
+          "answer": null,
+          "wrongTaps": [
+            "“Insoles” instead of Activities tab"
+          ]
+        }
+      ],
+      "errors": 5,
+      "seqAvg": 5.8,
+      "sus": 60,
+      "problem": "T1: typed a two-digit birth year"
+    },
+    {
+      "id": "B24",
+      "age": 66,
+      "gender": "F",
+      "phone": "iPhone, daily + mobile banking",
+      "active": "Tai chi, 4× a week",
+      "tasks": [
+        {
+          "task": "T1",
+          "result": "✓",
+          "time": 98,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T2",
+          "result": "✓",
+          "time": 12,
+          "errors": 0,
+          "seq": 7,
+          "answer": "67, Left–right balance",
+          "wrongTaps": []
+        },
+        {
+          "task": "T3",
+          "result": "✓",
+          "time": 29,
+          "errors": 0,
+          "seq": 6,
+          "answer": "Left (38% vs 27%)",
+          "wrongTaps": []
+        },
+        {
+          "task": "T4",
+          "result": "✓",
+          "time": 23,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T5",
+          "result": "✓",
+          "time": 51,
+          "errors": 4,
+          "seq": 2,
+          "answer": null,
+          "wrongTaps": [
+            "“Chair sit-to-stand” instead of Balance activity row",
+            "“Brisk walk” instead of Balance activity row"
+          ]
+        }
+      ],
+      "errors": 4,
+      "seqAvg": 5.8,
+      "sus": 60,
+      "problem": "T5: “Chair sit-to-stand” instead of Balance activity row (+1 more)"
+    },
+    {
+      "id": "B25",
+      "age": 64,
+      "gender": "M",
+      "phone": "Android, daily + mobile banking",
+      "active": "Swimming, 4× a week",
+      "tasks": [
+        {
+          "task": "T1",
+          "result": "✓",
+          "time": 114,
+          "errors": 3,
+          "seq": 5,
+          "answer": null,
+          "wrongTaps": [
+            "“Back” instead of Continue (intro)",
+            "typed a two-digit birth year"
+          ]
+        },
+        {
+          "task": "T2",
+          "result": "✓",
+          "time": 11,
+          "errors": 0,
+          "seq": 7,
+          "answer": "67, Left–right balance",
+          "wrongTaps": []
+        },
+        {
+          "task": "T3",
+          "result": "✓",
+          "time": 27,
+          "errors": 0,
+          "seq": 6,
+          "answer": "Left (38% vs 27%)",
+          "wrongTaps": []
+        },
+        {
+          "task": "T4",
+          "result": "✓",
+          "time": 21,
+          "errors": 0,
+          "seq": 7,
+          "answer": null,
+          "wrongTaps": []
+        },
+        {
+          "task": "T5",
+          "result": "✓",
+          "time": 39,
+          "errors": 2,
+          "seq": 5,
+          "answer": null,
+          "wrongTaps": [
+            "“Brisk walk” instead of Balance activity row"
+          ]
+        }
+      ],
+      "errors": 5,
+      "seqAvg": 6,
+      "sus": 57.5,
+      "problem": "T1: “Back” instead of Continue (intro) (+1 more)"
+    }
+  ],
+  "summary": {
+    "successAlone": {
+      "T1": 100,
+      "T2": 100,
+      "T3": 96,
+      "T4": 100,
+      "T5": 96
+    },
+    "successAny": {
+      "T1": 100,
+      "T2": 100,
+      "T3": 100,
+      "T4": 100,
+      "T5": 100
+    },
+    "avgTime": {
+      "T1": 100,
+      "T2": 11.9,
+      "T3": 42.6,
+      "T4": 26,
+      "T5": 53.8
+    },
+    "errors": 9.7,
+    "seqAvg": 5.2,
+    "sus": 46.4,
+    "findings": [
+      {
+        "what": "T3: “Start activity” instead of Insights tab",
+        "testers": 9
+      },
+      {
+        "what": "T5: “Brisk walk” instead of Balance activity row",
+        "testers": 9
+      },
+      {
+        "what": "T5: “Easy park walk” instead of Balance activity row",
+        "testers": 7
+      },
+      {
+        "what": "T5: “Today” instead of Balance activity row",
+        "testers": 7
+      },
+      {
+        "what": "T5: “See what changed” instead of Balance activity row",
+        "testers": 6
+      },
+      {
+        "what": "T5: “Movement Score 67, see details” instead of Activities tab",
+        "testers": 5
+      },
+      {
+        "what": "T3: “Me” instead of Insights tab",
+        "testers": 5
+      },
+      {
+        "what": "T1: typed a two-digit birth year",
+        "testers": 5
+      },
+      {
+        "what": "T3: “Both insoles connected” instead of Insights tab",
+        "testers": 5
+      },
+      {
+        "what": "T5: “Calf raises” instead of Balance activity row",
+        "testers": 4
+      },
+      {
+        "what": "T3: “See steps” instead of Insights tab",
+        "testers": 4
+      },
+      {
+        "what": "T5: “Both insoles connected” instead of Activities tab",
+        "testers": 4
+      },
+      {
+        "what": "T3: “Your walking changed after basketball” instead of Insights tab",
+        "testers": 4
+      },
+      {
+        "what": "T3: “Insoles” instead of Insights tab",
+        "testers": 4
+      },
+      {
+        "what": "T5: “Ankle circles and arch lifts” instead of Balance activity row",
+        "testers": 4
+      },
+      {
+        "what": "T3: “Movement Score 67, see details” instead of Insights tab",
+        "testers": 4
+      },
+      {
+        "what": "T5: “Chair sit-to-stand” instead of Balance activity row",
+        "testers": 3
+      },
+      {
+        "what": "T1: “Back” instead of Fill profile",
+        "testers": 3
+      },
+      {
+        "what": "T3: “Activities” instead of Insights tab",
+        "testers": 3
+      },
+      {
+        "what": "T4: “Back” instead of A little sore",
+        "testers": 3
+      },
+      {
+        "what": "T4: “Feels fine” instead of A little sore",
+        "testers": 3
+      },
+      {
+        "what": "T1: “Back” instead of Pick interests",
+        "testers": 3
+      },
+      {
+        "what": "T5: “History” instead of Balance activity row",
+        "testers": 2
+      },
+      {
+        "what": "T5: “Insights” instead of Balance activity row",
+        "testers": 2
+      },
+      {
+        "what": "T4: “Insoles” instead of A little sore",
+        "testers": 2
+      },
+      {
+        "what": "T5: “See what changed” instead of Activities tab",
+        "testers": 1
+      },
+      {
+        "what": "T5: “Your walking changed after basketball” instead of Activities tab",
+        "testers": 1
+      },
+      {
+        "what": "T5: “Insights” instead of Activities tab",
+        "testers": 1
+      },
+      {
+        "what": "T4: “Insights” instead of Walking changed card",
+        "testers": 1
+      },
+      {
+        "what": "T5: “Me” instead of Balance activity row",
+        "testers": 1
+      },
+      {
+        "what": "T5: “Me” instead of Activities tab",
+        "testers": 1
+      },
+      {
+        "what": "T5: “Single-leg stand at the counter” instead of Balance activity row",
+        "testers": 1
+      },
+      {
+        "what": "T5: “Me” instead of Start activity",
+        "testers": 1
+      },
+      {
+        "what": "T3: “Step evenness” instead of Foot pressure tile",
+        "testers": 1
+      },
+      {
+        "what": "T3: “Walking rhythm” instead of Foot pressure tile",
+        "testers": 1
+      },
+      {
+        "what": "T4: “Movement Score 67, see details” instead of Walking changed card",
+        "testers": 1
+      },
+      {
+        "what": "T4: “Start activity” instead of Walking changed card",
+        "testers": 1
+      },
+      {
+        "what": "T5: “Insoles” instead of Activities tab",
+        "testers": 1
+      },
+      {
+        "what": "T1: “Back” instead of Continue (intro)",
+        "testers": 1
+      }
+    ]
+  }
+}
