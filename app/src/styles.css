@@ -197,6 +197,7 @@ h1:focus { outline: none; }
 .foot-sensor--ok { fill: var(--good); }
 .foot-sensor--off { fill: none; stroke: var(--bad); stroke-width: 2; }
 .foot--map .zone-area { fill: var(--accent); transition: fill-opacity .25s ease; }
+.foot--ink.foot--map .zone-area { fill: var(--ink); }
 .foot--map .zone-area--none { fill: var(--bg); }
 .foot--map .zone-area--off { fill: var(--off-bg); }
 .foot--map .area-gap { stroke: var(--surface); stroke-width: 2; fill: none; }

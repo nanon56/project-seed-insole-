@@ -4,6 +4,9 @@ import { Screen, Card, Chip, Button, Note, Tag, Segmented, Foot } from '../compo
 import Icon from '../components/Icon.jsx';
 import { todayExtra } from '../data/mock.js';
 
+// Share of each step (%) to area shading, as on the Insoles screen
+const areaLoad = (p) => Object.fromEntries(Object.entries(p).map(([k, x]) => [k, x * 2.5]));
+
 const avg = (a) => Math.round(a.reduce((x, y) => x + y, 0) / a.length);
 
 // The usual week (the 7 days before today) against today
@@ -87,8 +90,8 @@ export default function WalkingChange() {
         <section className="card">
           <p className="card-title">{t('Your right foot')}</p>
           <div className="feet">
-            <figure><Foot side="right" values={todayExtra.pressure.right} tone="ink" /><figcaption>{t('Usual week')}</figcaption></figure>
-            <figure><Foot side="right" values={today.pressure.right} /><figcaption>{t('Today')}</figcaption></figure>
+            <figure><Foot side="right" size={104} map={{ on: true, load: areaLoad(todayExtra.pressure.right) }} tone="ink" /><figcaption>{t('Usual week')}</figcaption></figure>
+            <figure><Foot side="right" size={104} map={{ on: true, load: areaLoad(today.pressure.right) }} /><figcaption>{t('Today')}</figcaption></figure>
           </div>
           <p>{t('Less weight on the heel, more on the outer arch and ball.')}</p>
         </section>
